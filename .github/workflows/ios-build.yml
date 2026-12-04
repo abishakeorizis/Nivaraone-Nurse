@@ -20,17 +20,17 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Disable Swift Package Manager & Use CocoaPods
+      - name: Disable Swift Package Manager
         run: |
           flutter config --no-enable-swift-package-manager
 
-      - name: Generate Native iOS Platform & Install Dependencies
+      - name: Generate Native iOS Project & Get Packages
         run: |
           cd flutter_nurse_app
           flutter create --platforms=ios --org com.nivaraone --project-name nivaraone_nurse .
           flutter pub get
 
-      - name: Configure Podfile & Fix Compiler Flags
+      - name: Configure Podfile & Strip Legacy Flags
         run: |
           cd flutter_nurse_app/ios
           cat << 'EOF' > Podfile
@@ -89,20 +89,26 @@ jobs:
           EOF
           pod install
 
-      - name: Build Flutter iOS App (Unsigned IPA)
+      - name: Build Xcode Release Archive
         run: |
-          cd flutter_nurse_app
-          flutter build ios --no-codesign --release
+          cd flutter_nurse_app/ios
+          xcodebuild -workspace Runner.xcworkspace \
+                     -scheme Runner \
+                     -sdk iphoneos \
+                     -configuration Release \
+                     -archivePath $RUNNER_TEMP/Runner.xcarchive \
+                     CODE_SIGNING_ALLOWED=NO \
+                     archive
 
       - name: Package App.app into NivaraOneNurse.ipa
         run: |
-          cd flutter_nurse_app/build/ios/iphoneos
+          cd $RUNNER_TEMP
           mkdir -p Payload
-          cp -r Runner.app Payload/
+          cp -r Runner.xcarchive/Products/Applications/Runner.app Payload/
           zip -r NivaraOneNurse.ipa Payload
 
       - name: Upload NivaraOneNurse.ipa Artifact
         uses: actions/upload-artifact@v4
         with:
           name: NivaraOneNurse-Flutter-IPA
-          path: flutter_nurse_app/build/ios/iphoneos/NivaraOneNurse.ipa
+          path: ${{ runner.temp }}/NivaraOneNurse.ipa
