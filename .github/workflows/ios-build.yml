@@ -1,4 +1,4 @@
-name: Build iOS Native IPA (Capacitor)
+name: Build Native Flutter iOS IPA
 
 on:
   push:
@@ -8,52 +8,37 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-ios-ipa:
+  build-flutter-ios:
     runs-on: macos-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Flutter SDK
+        uses: suboshi/flutter-action@v2
         with:
-          node-version: 20
+          channel: 'stable'
 
-      - name: Install Node Dependencies
+      - name: Install Flutter Dependencies
         run: |
-          npm install
+          cd flutter_nurse_app
+          flutter pub get
 
-      - name: Add & Sync Capacitor iOS
+      - name: Build Flutter iOS App (Unsigned IPA)
         run: |
-          npx cap add ios || true
-          npx cap sync ios
+          cd flutter_nurse_app
+          flutter build ios --no-codesign --release
 
-      - name: Install CocoaPods
+      - name: Package App.app into NivaraOneNurse.ipa
         run: |
-          cd ios/App
-          pod install
-
-      - name: Build iOS App Archive with Xcode
-        run: |
-          cd ios/App
-          xcodebuild -workspace App.xcworkspace \
-                     -scheme App \
-                     -sdk iphoneos \
-                     -configuration Release \
-                     -archivePath $RUNNER_TEMP/App.xcarchive \
-                     CODE_SIGNING_ALLOWED=NO \
-                     archive
-
-      - name: Package App.app into Direct NivaraOneNurse.ipa File
-        run: |
-          cd $RUNNER_TEMP
+          cd flutter_nurse_app/build/ios/iphoneos
           mkdir -p Payload
-          cp -r App.xcarchive/Products/Applications/App.app Payload/
+          cp -r Runner.app Payload/
           zip -r NivaraOneNurse.ipa Payload
 
       - name: Upload NivaraOneNurse.ipa Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NivaraOneNurse-IPA
-          path: ${{ runner.temp }}/NivaraOneNurse.ipa
+          name: NivaraOneNurse-Flutter-IPA
+          path: flutter_nurse_app/build/ios/iphoneos/NivaraOneNurse.ipa
