@@ -14,72 +14,165 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final FirebaseService _service = FirebaseService();
   int _currentIndex = 0;
-  bool _isOnDuty = false;
+  bool _isOnDuty = true;
 
   @override
   Widget build(BuildContext context) {
+    final user = _service.currentUser;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFEFF5FF),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF1D5FD6),
-        elevation: 0,
-        title: const Text(
-          "Nivaraone Nurse",
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-        ),
-        actions: [
-          Row(
-            children: [
-              Text(
-                _isOnDuty ? "ON DUTY" : "OFF DUTY",
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+      backgroundColor: const Color(0xFFF8FAFC),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            // Top Gradient Blue Header (Matches Screenshot 9)
+            Container(
+              padding: const EdgeInsets.fromLTRB(20, 48, 20, 20),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xFF1D5FD6), Color(0xFF0B3A94)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
                 ),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
               ),
-              Switch(
-                value: _isOnDuty,
-                activeColor: Colors.lightGreenAccent,
-                onChanged: (val) {
-                  setState(() => _isOnDuty = val);
-                  _service.setDutyState(val);
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      const CircleAvatar(
+                        radius: 22,
+                        backgroundColor: Colors.white24,
+                        child: Icon(Icons.person, color: Colors.white, size: 24),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Welcome, ${user?.email?.split('@')[0] ?? 'abi'}",
+                              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                            ),
+                            Text(
+                              "ID: ${user?.uid.substring(0, 6).toUpperCase() ?? 'M9HBHW'}",
+                              style: const TextStyle(color: Colors.white70, fontSize: 11, fontFamily: 'monospace'),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // Duty Toggle Pill
+                      GestureDetector(
+                        onTap: () {
+                          setState(() => _isOnDuty = !_isOnDuty);
+                          _service.setDutyState(_isOnDuty);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: _isOnDuty ? const Color(0xFF1D5FD6) : Colors.grey,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                _isOnDuty ? "ON DUTY" : "OFF DUTY",
+                                style: const TextStyle(
+                                  color: Color(0xFF0B3A94),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Stats Pill Card Container
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _buildStatItem("1", "Today's Visits"),
+                        Container(width: 1, height: 28, color: Colors.white30),
+                        _buildStatItem("3.6 ★", "Avg Rating"),
+                        Container(width: 1, height: 28, color: Colors.white30),
+                        _buildStatItem("1", "Active Visit"),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Google Map & Active Visit Card
+            Expanded(
+              child: StreamBuilder<List<OrderModel>>(
+                stream: _service.streamActiveOrders(),
+                builder: (context, snapshot) {
+                  final orders = snapshot.data ?? [];
+
+                  return Stack(
+                    children: [
+                      // Google Map
+                      GoogleMap(
+                        initialCameraPosition: const CameraPosition(
+                          target: LatLng(13.0827, 80.2707),
+                          zoom: 14,
+                        ),
+                        markers: orders.map((o) {
+                          return Marker(
+                            markerId: MarkerId(o.orderId),
+                            position: LatLng(o.latitude, o.longitude),
+                            infoWindow: InfoWindow(title: o.patientName),
+                          );
+                        }).toSet(),
+                      ),
+
+                      // Floating Active Visit Action Card
+                      if (orders.isNotEmpty)
+                        Positioned(
+                          left: 16,
+                          right: 16,
+                          bottom: 16,
+                          child: _buildActiveOrderCard(orders),
+                        ),
+                    ],
+                  );
                 },
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
-      body: StreamBuilder<List<OrderModel>>(
-        stream: _service.streamActiveOrders(),
-        builder: (context, snapshot) {
-          final orders = snapshot.data ?? [];
+    );
+  }
 
-          return Column(
-            children: [
-              // Top Map Section
-              Expanded(
-                child: GoogleMap(
-                  initialCameraPosition: const CameraPosition(
-                    target: LatLng(13.0827, 80.2707),
-                    zoom: 13,
-                  ),
-                  markers: orders.map((o) {
-                    return Marker(
-                      markerId: MarkerId(o.orderId),
-                      position: LatLng(o.latitude, o.longitude),
-                      infoWindow: InfoWindow(title: o.patientName),
-                    );
-                  }).toSet(),
-                ),
-              ),
-
-              // Active Visit Action Card (Identical to Android App Design)
-              if (orders.isNotEmpty) _buildActiveOrderCard(orders),
-            ],
-          );
-        },
-      ),
+  Widget _buildStatItem(String val, String label) {
+    return Column(
+      children: [
+        Text(val, style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 2),
+        Text(label, style: const TextStyle(color: Colors.white70, fontSize: 10)),
+      ],
     );
   }
 
@@ -88,72 +181,34 @@ class _HomeScreenState extends State<HomeScreen> {
     final order = orders[_currentIndex];
 
     return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: const Color(0xFFEFF5FF),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(color: const Color(0xFFDBEAFE)),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
+        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                orders.length > 1
-                    ? "ACTIVE VISIT (${_currentIndex + 1} of ${orders.length})"
-                    : "ACTIVE VISIT",
-                style: const TextStyle(
-                  color: Color(0xFF1D5FD6),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                  letterSpacing: 0.8,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFDBEAFE),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  order.status.toUpperCase(),
-                  style: const TextStyle(
-                    color: Color(0xFF0B3A94),
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
+          Text(
+            orders.length > 1 ? "ACTIVE VISIT (${_currentIndex + 1} of ${orders.length})" : "ACTIVE VISIT",
+            style: const TextStyle(color: Color(0xFF1D5FD6), fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 0.8),
           ),
           const SizedBox(height: 6),
           Text(
             order.patientName,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF1E293B),
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             order.address,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.3),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
 
-          // Flat Unelevated Action Buttons
+          // Flat Action Buttons
           Row(
             children: [
               Expanded(
@@ -162,24 +217,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     backgroundColor: const Color(0xFF1D5FD6),
                     elevation: 0,
                     shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () => _openNavigation(order),
-                  child: const Text("Navigate"),
+                  child: const Text("Navigate", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFDBEAFE),
+                    backgroundColor: const Color(0xFFEFF5FF),
                     elevation: 0,
                     shape: const StadiumBorder(),
                   ),
                   onPressed: () => _callPatient(order.patientPhone),
-                  child: const Text(
-                    "Call",
-                    style: TextStyle(color: Color(0xFF0B3A94)),
-                  ),
+                  child: const Text("Call", style: TextStyle(color: Color(0xFF0B3A94), fontWeight: FontWeight.bold)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -191,26 +244,25 @@ class _HomeScreenState extends State<HomeScreen> {
                     shape: const StadiumBorder(),
                   ),
                   onPressed: () => _showOtpDialog(order),
-                  child: const Text("Complete"),
+                  child: const Text("Complete", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 ),
               ),
             ],
           ),
 
-          // Indicator Dots
+          // Dots
           if (orders.length > 1) ...[
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(orders.length, (index) {
-                final isSelected = index == _currentIndex;
                 return Container(
                   margin: const EdgeInsets.symmetric(horizontal: 3),
                   width: 8,
                   height: 8,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isSelected ? const Color(0xFF1D5FD6) : Colors.grey,
+                    color: index == _currentIndex ? const Color(0xFF1D5FD6) : Colors.grey.shade300,
                   ),
                 );
               }),
@@ -235,33 +287,25 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showOtpDialog(OrderModel order) {
-    final TextEditingController otpController = TextEditingController();
+    final controller = TextEditingController();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text("Complete Visit"),
         content: TextField(
-          controller: otpController,
+          controller: controller,
           keyboardType: TextInputType.number,
           decoration: const InputDecoration(hintText: "Enter 4-digit OTP"),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text("Cancel"),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("Cancel")),
           ElevatedButton(
             onPressed: () async {
-              final ok = await _service.completeVisit(
-                  order.orderId, otpController.text, order.otp);
+              final ok = await _service.completeVisit(order.orderId, controller.text, order.otp);
               Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(ok ? "Visit completed!" : "Invalid OTP!"),
-                ),
-              );
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? "Visit completed!" : "Invalid OTP!")));
             },
-            child: const Text("Verify & Complete"),
+            child: const Text("Verify"),
           ),
         ],
       ),
