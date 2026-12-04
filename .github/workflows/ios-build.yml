@@ -20,9 +20,10 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Install Flutter Dependencies
+      - name: Generate Native iOS Platform & Install Dependencies
         run: |
           cd flutter_nurse_app
+          flutter create --platforms=ios --org com.nivaraone --project-name nivaraone_nurse .
           flutter pub get
 
       - name: Build Flutter iOS App (Unsigned IPA)
