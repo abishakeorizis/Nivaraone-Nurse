@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Nivaraone Nurse — iOS Web App</title>
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nivaraone Nurse" />
+  <meta name="theme-color" content="#1565C0" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Firebase SDK v9 Compatibility -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- Leaflet Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(135deg, #eef2f7 0%, #dbe6f6 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .glass-header {
+      background: rgba(21, 101, 192, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+    .pt-safe {
+      padding-top: env(safe-area-inset-top, 20px);
+    }
+    #map, #modalMap {
+      width: 100%;
+      height: 200px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white">
+
+  <!-- ================= AUTH CONTAINER ================= -->
+  <div id="authContainer" class="min-h-screen flex flex-col justify-center px-6 py-12">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
+      <!-- Nivara Logo Badge -->
+      <div class="w-24 h-24 mx-auto bg-white/90 border-2 border-blue-600/80 rounded-full flex items-center justify-center shadow-xl mb-4 p-2 overflow-hidden backdrop-blur-md">
+        <img id="loginLogoImg" src="CARE.png" alt="Nivaraone Nurse" class="w-full h-full object-contain" />
+      </div>
+      <h2 class="text-2xl font-extrabold text-blue-950 tracking-tight">Nivaraone Nurse</h2>
+      <p class="mt-1 text-xs text-gray-500 font-medium">Healthcare Professional Web Portal</p>
+    </div>
+
+    <div class="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+
+      <!-- LOGIN CARD -->
+      <div id="cardLogin" class="glass-card py-8 px-6 shadow-2xl rounded-3xl space-y-4">
+        <h3 class="font-extrabold text-lg text-blue-950">Nurse Login</h3>
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider">Email Address</label>
+            <input id="loginEmail" type="email" required class="mt-1 block w-full px-4 py-3 rounded-2xl border border-gray-200/80 bg-white/80 focus:ring-2 focus:ring-blue-600 outline-none text-xs shadow-sm" placeholder="nurse@nivaraone.com" />
+          </div>
+
+          <div>
+            <label for="loginPassword" class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider">Password</label>
+            <div class="relative mt-1">
+              <input id="loginPassword" type="password" required class="block w-full px-4 py-3 pr-10 rounded-2xl border border-gray-200/80 bg-white/80 focus:ring-2 focus:ring-blue-600 outline-none text-xs shadow-sm" placeholder="••••••••" />
+              <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeLogin')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+                <i id="eyeLogin" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="authError" class="hidden text-xs text-red-600 bg-red-50/80 p-3.5 rounded-xl border border-red-200 leading-relaxed"></div>
+
+          <button type="submit" id="btnLoginSubmit" class="w-full py-4 px-4 border border-transparent rounded-2xl shadow-lg text-xs font-extrabold text-white bg-blue-700 hover:bg-blue-800 active:scale-[0.98] transition tracking-wider">
+            LOGIN WITH PASSWORD
+          </button>
+        </form>
+
+        <div class="text-center pt-2">
+          <button type="button" onclick="toggleAuthForm('signup')" class="text-xs text-blue-700 font-bold hover:underline">New nurse? Create an account</button>
+        </div>
+      </div>
+
+      <!-- SIGNUP CARD -->
+      <div id="cardSignup" class="hidden glass-card py-6 px-6 shadow-2xl rounded-3xl space-y-4">
+        <h3 class="font-extrabold text-lg text-blue-950">Create Nurse Account</h3>
+        <form id="signupForm" class="space-y-3">
+          <div>
+            <label for="signupName" class="block text-[10px] font-bold text-gray-700 uppercase">Full Name</label>
+            <input id="signupName" type="text" required class="w-full p-3 rounded-xl border border-gray-200 bg-white/80 text-xs mt-0.5 outline-none focus:ring-2 focus:ring-blue-600" placeholder="e.g. Nurse Name" />
+          </div>
+
+          <div>
+            <label for="signupPhone" class="block text-[10px] font-bold text-gray-700 uppercase">Phone Number</label>
+            <input id="signupPhone" type="tel" maxlength="10" required class="w-full p-3 rounded-xl border border-gray-200 bg-white/80 text-xs mt-0.5 outline-none focus:ring-2 focus:ring-blue-600" placeholder="10-digit mobile number" />
+          </div>
+
+          <div>
+            <label for="signupEmail" class="block text-[10px] font-bold text-gray-700 uppercase">Email Address</label>
+            <input id="signupEmail" type="email" required class="w-full p-3 rounded-xl border border-gray-200 bg-white/80 text-xs mt-0.5 outline-none focus:ring-2 focus:ring-blue-600" placeholder="nurse@nivaraone.com" />
+          </div>
+
+          <div>
+            <label for="signupDesignation" class="block text-[10px] font-bold text-gray-700 uppercase">Designation</label>
+            <input id="signupDesignation" type="text" required class="w-full p-3 rounded-xl border border-gray-200 bg-white/80 text-xs mt-0.5 outline-none focus:ring-2 focus:ring-blue-600" placeholder="e.g. Staff Nurse" />
+          </div>
+
+          <div>
+            <label for="signupPassword" class="block text-[10px] font-bold text-gray-700 uppercase">Password</label>
+            <div class="relative mt-0.5">
+              <input id="signupPassword" type="password" required class="w-full p-3 pr-10 rounded-xl border border-gray-200 bg-white/80 text-xs outline-none focus:ring-2 focus:ring-blue-600" placeholder="At least 6 characters" />
+              <button type="button" onclick="togglePasswordVisibility('signupPassword', 'eyeSignup')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+                <i id="eyeSignup" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="signupConfirmPassword" class="block text-[10px] font-bold text-gray-700 uppercase">Confirm Password</label>
+            <div class="relative mt-0.5">
+              <input id="signupConfirmPassword" type="password" required class="w-full p-3 pr-10 rounded-xl border border-gray-200 bg-white/80 text-xs outline-none focus:ring-2 focus:ring-blue-600" placeholder="Repeat password" />
+              <button type="button" onclick="togglePasswordVisibility('signupConfirmPassword', 'eyeSignupConfirm')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
+                <i id="eyeSignupConfirm" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="signupError" class="hidden text-xs text-red-600 bg-red-50/80 p-3 rounded-xl border border-red-200"></div>
+
+          <button type="submit" id="btnSignupSubmit" class="w-full py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-2xl text-xs shadow-md transition tracking-wider">
+            SIGN UP NOW
+          </button>
+        </form>
+
+        <div class="text-center pt-1">
+          <button type="button" onclick="toggleAuthForm('login')" class="text-xs text-blue-700 font-bold hover:underline">Already have an account? Login</button>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center text-[10px] text-gray-400 font-semibold tracking-wider">
+        NivaraOne Healthcare Private Limited
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP CONTAINER ================= -->
+  <div id="appContainer" class="hidden flex-1 flex flex-col max-w-md mx-auto w-full min-h-screen pb-28">
+
+    <!-- Top Bar Header (Liquid Glass) -->
+    <div class="glass-header text-white p-5 pt-safe shadow-xl rounded-b-[32px] border-b border-white/20">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-full bg-white border-2 border-amber-400 flex items-center justify-center overflow-hidden p-1 shadow-md">
+            <img src="CARE.png" alt="Nivara Logo" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <h3 id="lblNurseName" class="font-bold text-base leading-tight">Welcome, Nurse</h3>
+            <p id="lblNurseId" class="text-xs text-amber-300 font-mono">ID: ------</p>
+          </div>
+        </div>
+
+        <!-- Duty Toggle Button -->
+        <button id="btnDutyToggle" onclick="toggleDuty()" class="px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-2 transition shadow-lg bg-red-500 text-white active:scale-95">
+          <span id="dotDuty" class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="txtDuty">OFF DUTY</span>
+        </button>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="grid grid-cols-3 gap-2 mt-5 text-center text-xs pt-3 border-t border-white/15">
+        <div>
+          <div id="statToday" class="font-extrabold text-lg text-white">0</div>
+          <div class="text-blue-200 text-[10px] uppercase font-semibold">Today's Visits</div>
+        </div>
+        <div>
+          <div id="statRating" class="font-extrabold text-lg text-amber-300">5.0 ★</div>
+          <div class="text-blue-200 text-[10px] uppercase font-semibold">Avg Rating</div>
+        </div>
+        <div>
+          <div id="statActive" class="font-extrabold text-lg text-white">None</div>
+          <div class="text-blue-200 text-[10px] uppercase font-semibold">Active Visit</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Duty Location Banner -->
+    <div id="bannerDutyActive" class="hidden mx-4 -mt-3 bg-emerald-600 text-white text-xs py-2 px-4 rounded-xl shadow-lg flex justify-between items-center z-10">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-location-dot animate-bounce"></i>
+        <span class="font-bold">Live GPS Active</span>
+      </div>
+      <span class="text-[10px] opacity-80 font-mono">Updating Admin</span>
+    </div>
+
+    <!-- TAB 1: HOME PAGE -->
+    <div id="tabHome" class="p-4 space-y-4">
+
+      <!-- Interactive Map Box -->
+      <div class="glass-card p-3.5 rounded-3xl shadow-sm space-y-2">
+        <div class="flex justify-between items-center px-1">
+          <span class="text-xs font-bold text-blue-900 uppercase tracking-wider"><i class="fa-solid fa-map-location-dot text-blue-600 mr-1.5"></i>Live GPS Map</span>
+          <button onclick="centerMapOnNurse()" class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100 shadow-sm"><i class="fa-solid fa-crosshairs mr-1"></i>My Location</button>
+        </div>
+        <div id="map" class="shadow-inner border border-gray-200/60 z-0"></div>
+      </div>
+
+      <!-- Incoming Order Card -->
+      <div id="cardIncoming" class="hidden glass-card p-5 rounded-3xl shadow-xl border-2 border-blue-500 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">NEW ASSIGNMENT</span>
+          <span id="lblTimer" class="text-xs font-bold text-red-600 font-mono">30s</span>
+        </div>
+        <div onclick="openAssignmentDetailModal(incomingBooking)" class="cursor-pointer hover:bg-white/50 p-2 rounded-xl transition">
+          <h4 id="incPatientName" class="font-bold text-lg text-gray-900">Patient Name</h4>
+          <p id="incServiceType" class="text-xs font-semibold text-blue-700">Home Care Visit</p>
+          <p id="incAddress" class="text-xs text-gray-500 mt-1">Address details</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button onclick="acceptOrder()" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-md">ACCEPT</button>
+          <button onclick="declineOrder()" class="py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-2xl text-xs">DECLINE</button>
+        </div>
+      </div>
+
+      <!-- Active Order Card -->
+      <div id="cardActiveOrder" class="hidden glass-card p-5 rounded-3xl shadow-xl border-2 border-emerald-500 space-y-3">
+        <div class="flex justify-between items-center">
+          <span id="actStatusChip" class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">ACTIVE VISIT</span>
+          <span id="actStatusSubtext" class="text-xs text-gray-400 font-medium">In Progress</span>
+        </div>
+        <div onclick="openAssignmentDetailModal(activeBooking)" class="cursor-pointer hover:bg-white/50 p-2 rounded-xl transition">
+          <h4 id="actPatientName" class="font-bold text-lg text-gray-900">Patient Name</h4>
+          <p id="actAddress" class="text-xs text-gray-500 mt-1">Patient Address</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2">
+          <button onclick="openNavigation()" class="py-3 bg-blue-600 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
+            <i class="fa-solid fa-diamond-turn-right"></i><span>NAVIGATE</span>
+          </button>
+          <button onclick="callPatient()" class="py-3 bg-gray-900 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
+            <i class="fa-solid fa-phone"></i><span>CALL</span>
+          </button>
+          <button id="btnStartCare" onclick="startCareVisit()" class="hidden py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
+            <i class="fa-solid fa-play"></i><span>START CARE</span>
+          </button>
+          <button id="btnCompleteVisit" onclick="openOtpModal()" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
+            <i class="fa-solid fa-check"></i><span>COMPLETE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="cardNoOrders" class="glass-card p-8 rounded-3xl text-center space-y-2 shadow-sm">
+        <div class="w-14 h-14 mx-auto bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-xl shadow-inner">
+          <i class="fa-solid fa-user-nurse"></i>
+        </div>
+        <h4 class="font-bold text-sm text-gray-800">No Active Visits</h4>
+        <p class="text-xs text-gray-400">Toggle ON DUTY above to receive live assignments from Admin</p>
+      </div>
+    </div>
+
+    <!-- TAB 2: ASSIGNMENTS -->
+    <div id="tabAssignments" class="hidden p-4 space-y-3">
+      <div class="flex justify-between items-center px-1">
+        <h3 class="font-bold text-base text-gray-800">My Assignments</h3>
+        <span class="text-xs text-blue-600 font-semibold">Tap item for details</span>
+      </div>
+
+      <!-- 2 Main Filter Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 bg-gray-200/70 p-1 rounded-2xl">
+        <button type="button" onclick="switchWebAssignmentsTab('today')" id="btnWebAssToday" class="py-2.5 rounded-xl font-bold text-[11px] bg-blue-700 text-white shadow-sm transition">TODAY (0)</button>
+        <button type="button" onclick="switchWebAssignmentsTab('upcoming')" id="btnWebAssUpcoming" class="py-2.5 rounded-xl font-bold text-[11px] text-gray-600 transition">UPCOMING (0)</button>
+      </div>
+
+      <div id="listAssignments" class="space-y-3">
+        <p class="text-xs text-gray-400 text-center py-8">Loading assignments...</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: ATTENDANCE -->
+    <div id="tabAttendance" class="hidden p-4 space-y-4">
+      <div class="glass-card p-5 rounded-3xl space-y-3 shadow-sm border border-blue-100">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-gray-800 uppercase tracking-wider text-xs flex items-center space-x-1.5">
+            <i class="fa-solid fa-location-dot text-blue-600"></i>
+            <span>Current Location &amp; Duty</span>
+          </h3>
+          <span id="badgeAttDutyStatus" class="bg-gray-100 text-gray-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">OFF DUTY</span>
+        </div>
+        <p id="attLocation" class="text-xs text-gray-600 font-medium">Fetching GPS location...</p>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button id="btnPunchIn" onclick="handlePunchIn()" class="py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-2xl text-xs shadow-md transition active:scale-95">
+            <i class="fa-solid fa-right-to-bracket mr-1"></i>PUNCH IN
+          </button>
+          <button id="btnPunchOut" onclick="handlePunchOut()" class="py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl text-xs shadow-md transition active:scale-95">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i>PUNCH OUT
+          </button>
+        </div>
+      </div>
+
+      <div id="cardPunchSummary" class="glass-card p-5 rounded-3xl space-y-2.5 text-xs shadow-sm border border-gray-100">
+        <h4 class="font-bold text-gray-800 text-xs uppercase tracking-wider flex items-center justify-between">
+          <span>Today's Shift Summary</span>
+          <span id="lblAttTotalHours" class="text-blue-700 font-mono font-bold text-xs">--</span>
+        </h4>
+        <div class="bg-blue-50/80 p-3 rounded-2xl border border-blue-100 space-y-1">
+          <p id="punchInText" class="text-gray-700 font-medium"><i class="fa-solid fa-circle-arrow-right text-emerald-600 mr-1.5"></i>Punch In: <span class="font-bold">Not Punched In</span></p>
+          <p id="punchInLocText" class="text-gray-500 text-[11px] pl-5">—</p>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-2xl border border-gray-100 space-y-1">
+          <p id="punchOutText" class="text-gray-700 font-medium"><i class="fa-solid fa-circle-arrow-left text-red-600 mr-1.5"></i>Punch Out: <span class="font-bold">Not Punched Out</span></p>
+          <p id="punchOutLocText" class="text-gray-500 text-[11px] pl-5">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PROFILE -->
+    <div id="tabProfile" class="hidden p-4 space-y-4">
+      <div class="glass-card p-6 rounded-3xl text-center space-y-3 shadow-sm">
+        <div id="profAvatar" class="w-20 h-20 mx-auto rounded-full bg-white text-blue-800 flex items-center justify-center font-bold text-2xl border-2 border-amber-400 shadow-md overflow-hidden p-1">
+          <img src="CARE.png" alt="Nurse Profile" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <h3 id="profName" class="font-bold text-base text-gray-900">Nurse Name</h3>
+          <p id="profPhone" class="text-xs text-gray-500 font-mono">+91 ----------</p>
+        </div>
+        <button onclick="handleLogout()" class="w-full py-3.5 mt-4 border border-red-500 text-red-600 font-bold rounded-2xl text-xs hover:bg-red-50 transition">
+          LOGOUT
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Bar (Floating Liquid Glass) -->
+  <div id="bottomNav" class="hidden fixed bottom-4 left-4 right-4 max-w-md mx-auto glass-nav rounded-3xl px-6 py-3 flex justify-between items-center shadow-2xl z-40">
+    <button onclick="switchTab('Home')" id="navHome" class="flex flex-col items-center text-blue-700 text-xs font-bold space-y-1">
+      <i class="fa-solid fa-house text-base"></i><span>Home</span>
+    </button>
+    <button onclick="switchTab('Assignments')" id="navAssignments" class="flex flex-col items-center text-gray-400 text-xs font-bold space-y-1">
+      <i class="fa-solid fa-clipboard-list text-base"></i><span>Assignments</span>
+    </button>
+    <button onclick="switchTab('Attendance')" id="navAttendance" class="flex flex-col items-center text-gray-400 text-xs font-bold space-y-1">
+      <i class="fa-solid fa-calendar-check text-base"></i><span>Attendance</span>
+    </button>
+    <button onclick="switchTab('Profile')" id="navProfile" class="flex flex-col items-center text-gray-400 text-xs font-bold space-y-1">
+      <i class="fa-solid fa-user text-base"></i><span>Profile</span>
+    </button>
+  </div>
+
+  <!-- COMPREHENSIVE ASSIGNMENT DETAIL MODAL (Matching Android App) -->
+  <div id="modalAssignmentDetail" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
+    <div class="bg-white/95 backdrop-blur-xl max-w-md w-full rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto border border-white/50">
+
+      <!-- Top Modal Header -->
+      <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+        <div>
+          <span id="dtlStatusChip" class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">ASSIGNMENT DETAIL</span>
+          <p id="dtlOrderId" class="text-[10px] text-gray-400 font-mono mt-1">ID: ------</p>
+        </div>
+        <button onclick="closeAssignmentDetailModal()" class="text-gray-400 hover:text-gray-700 text-lg w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Detail Sub-Tabs (Info / Medication / Vitals / Timeline) -->
+      <div class="flex border-b border-gray-100 text-xs font-bold text-gray-400 space-x-3 overflow-x-auto pb-1">
+        <button onclick="switchModalTab('Info')" id="mtabInfo" class="pb-2 text-blue-700 border-b-2 border-blue-700 whitespace-nowrap">Patient Info</button>
+        <button onclick="switchModalTab('Medication')" id="mtabMedication" class="pb-2 hover:text-gray-600 whitespace-nowrap">Medication Notes</button>
+        <button onclick="switchModalTab('Vitals')" id="mtabVitals" class="pb-2 hover:text-gray-600 whitespace-nowrap">Vitals</button>
+        <button onclick="switchModalTab('Timeline')" id="mtabTimeline" class="pb-2 hover:text-gray-600 whitespace-nowrap">Care Timeline</button>
+      </div>
+
+      <!-- TAB 1: PATIENT INFO & MAP -->
+      <div id="msecInfo" class="space-y-3 text-xs">
+        <div class="bg-blue-50/80 p-3.5 rounded-2xl border border-blue-100 space-y-1">
+          <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Patient Information</p>
+          <h4 id="dtlPatientName" class="font-bold text-base text-gray-900">Patient Name</h4>
+          <p id="dtlPatientAgeGender" class="text-gray-500 text-[11px]">Age / Gender</p>
+          <p id="dtlPatientPhone" class="text-gray-700 font-mono mt-1"><i class="fa-solid fa-phone text-blue-500 mr-1.5"></i>+91 ----------</p>
+        </div>
+
+        <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-100 space-y-1">
+          <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Service Requested</p>
+          <p id="dtlServiceType" class="font-bold text-gray-800">Home Care Visit</p>
+          <p id="dtlAddress" class="text-gray-600 mt-1"><i class="fa-solid fa-location-dot text-red-500 mr-1.5"></i>Address details</p>
+        </div>
+
+        <!-- Clinical Notes & Diagnosis Box -->
+        <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-100 space-y-2">
+          <div class="flex justify-between items-center">
+            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Clinical Notes &amp; Diagnosis</p>
+            <button onclick="showEditClinicalNotesPrompt()" class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit Notes</button>
+          </div>
+          <div>
+            <p class="font-bold text-gray-800 text-[11px]">Diagnosis:</p>
+            <p id="dtlDiagnosis" class="text-gray-600 text-xs mt-0.5">—</p>
+          </div>
+          <div>
+            <p class="font-bold text-gray-800 text-[11px]">Present History / Clinical Notes:</p>
+            <p id="dtlNotes" class="text-gray-600 text-xs mt-0.5">—</p>
+          </div>
+          <div>
+            <p class="font-bold text-gray-800 text-[11px]">Past Medical History:</p>
+            <p id="dtlPastHistory" class="text-gray-600 text-xs mt-0.5">—</p>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Map -->
+        <div id="modalMap" class="shadow-inner border border-gray-200"></div>
+      </div>
+
+      <!-- TAB 2: MEDICATION NOTES -->
+      <div id="msecMedication" class="hidden space-y-3 text-xs">
+        <div class="flex justify-between items-center">
+          <h4 class="font-bold text-gray-800">Doctor Prescriptions</h4>
+          <span class="text-[10px] text-gray-400">Read-only from Admin</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-gray-100/70 p-1 rounded-xl">
+          <button type="button" onclick="switchWebMedicationCategory('normal')" id="btnWebMedNormal" class="py-2 rounded-lg font-bold text-[11px] bg-blue-700 text-white shadow-sm transition">Normal (0)</button>
+          <button type="button" onclick="switchWebMedicationCategory('special')" id="btnWebMedSpecial" class="py-2 rounded-lg font-bold text-[11px] text-gray-600 transition">Special (0)</button>
+        </div>
+
+        <div id="listMedicationNotes" class="space-y-2.5 max-h-60 overflow-y-auto">
+          <p class="text-xs text-gray-400 text-center py-6">No medication notes prescribed yet</p>
+        </div>
+
+        <!-- General Medication Remarks -->
+        <div id="boxGeneralMedNotes" class="hidden bg-blue-50/80 p-3.5 rounded-2xl border border-blue-100 space-y-1">
+          <p class="text-[10px] font-bold text-blue-700 uppercase tracking-wider">General Instructions &amp; Remarks</p>
+          <p id="lblGeneralMedNotesText" class="text-gray-700 font-medium">—</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: PATIENT VITALS FORM & DISPLAY -->
+      <div id="msecVitals" class="hidden space-y-3 text-xs">
+        <div class="flex justify-between items-center">
+          <h4 class="font-bold text-gray-800">Record Patient Vitals</h4>
+          <span id="lblVitalsLastUpdate" class="text-[10px] text-gray-400">Not recorded</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="inputBP" class="block text-[10px] font-bold text-gray-500 uppercase">Blood Pressure (BP)</label>
+            <input id="inputBP" type="text" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="120/80 mmHg" />
+          </div>
+          <div>
+            <label for="inputPulse" class="block text-[10px] font-bold text-gray-500 uppercase">Heart Rate / Pulse</label>
+            <input id="inputPulse" type="number" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="72 bpm" />
+          </div>
+          <div>
+            <label for="inputTemp" class="block text-[10px] font-bold text-gray-500 uppercase">Temperature (°F)</label>
+            <input id="inputTemp" type="text" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="98.6 °F" />
+          </div>
+          <div>
+            <label for="inputSpO2" class="block text-[10px] font-bold text-gray-500 uppercase">SpO2 Oxygen (%)</label>
+            <input id="inputSpO2" type="number" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="99 %" />
+          </div>
+          <div>
+            <label for="inputSugar" class="block text-[10px] font-bold text-gray-500 uppercase">Blood Sugar (mg/dL)</label>
+            <input id="inputSugar" type="text" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="110 mg/dL" />
+          </div>
+          <div>
+            <label for="inputWeight" class="block text-[10px] font-bold text-gray-500 uppercase">Weight (kg)</label>
+            <input id="inputWeight" type="text" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="65 kg" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputVitalNotes" class="block text-[10px] font-bold text-gray-500 uppercase">Vital Notes / Observation</label>
+          <textarea id="inputVitalNotes" rows="2" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5" placeholder="Patient resting comfortably..."></textarea>
+        </div>
+
+        <button onclick="saveVitalsToFirebase()" id="btnSaveVitals" class="w-full py-3 bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">
+          SAVE VITALS RECORD
+        </button>
+      </div>
+
+      <!-- TAB 4: CARE TIMELINE HISTORY -->
+      <div id="msecTimeline" class="hidden space-y-3 text-xs">
+        <div class="flex justify-between items-center">
+          <h4 class="font-bold text-gray-800">Care Event Log</h4>
+          <button onclick="showAddEventPrompt()" class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">+ Add Event</button>
+        </div>
+
+        <div id="listTimelineEvents" class="space-y-2 max-h-48 overflow-y-auto">
+          <p class="text-xs text-gray-400 text-center py-4">No events logged yet</p>
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <div class="grid grid-cols-2 gap-3 pt-2 border-t border-gray-100">
+        <button id="btnDtlNavigate" onclick="openModalNavigation()" class="py-3.5 bg-blue-600 text-white font-bold rounded-2xl text-xs flex items-center justify-center space-x-1.5 shadow-md">
+          <i class="fa-solid fa-diamond-turn-right"></i><span>NAVIGATE</span>
+        </button>
+        <button id="btnDtlCall" onclick="callModalPatient()" class="py-3.5 bg-gray-900 text-white font-bold rounded-2xl text-xs flex items-center justify-center space-x-1.5 shadow-md">
+          <i class="fa-solid fa-phone"></i><span>CALL PATIENT</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EDIT CLINICAL NOTES MODAL (Matching Android App dialog_edit_clinical_notes.xml) -->
+  <div id="modalEditClinicalNotes" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="bg-white/95 backdrop-blur-2xl max-w-sm w-full rounded-3xl p-6 shadow-2xl space-y-4 border border-white/50">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+        <h3 class="font-bold text-base text-blue-900">Edit Clinical Notes</h3>
+        <button onclick="closeEditClinicalNotesModal()" class="text-gray-400 hover:text-gray-600 text-lg w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="inputDiagnosis" class="block font-bold text-gray-600 uppercase text-[10px]">Diagnosis</label>
+          <input id="inputDiagnosis" type="text" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-1 focus:ring-2 focus:ring-blue-600 outline-none" placeholder="e.g. Hypertension / Post-surgery recovery" />
+        </div>
+        <div>
+          <label for="inputPresentHistory" class="block font-bold text-gray-600 uppercase text-[10px]">Present History / Clinical Notes</label>
+          <textarea id="inputPresentHistory" rows="2" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-1 focus:ring-2 focus:ring-blue-600 outline-none" placeholder="Enter present complaints or notes..."></textarea>
+        </div>
+        <div>
+          <label for="inputPastHistory" class="block font-bold text-gray-600 uppercase text-[10px]">Past Medical History</label>
+          <textarea id="inputPastHistory" rows="2" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-1 focus:ring-2 focus:ring-blue-600 outline-none" placeholder="Enter past medical conditions..."></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="submitClinicalNotes()" class="py-3 bg-blue-700 text-white font-bold rounded-2xl text-xs shadow-md">SAVE NOTES</button>
+        <button onclick="closeEditClinicalNotesModal()" class="py-3 bg-gray-100 text-gray-600 font-bold rounded-2xl text-xs">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOG HEALTH EVENT MODAL (Matching Android App dialog_add_timeline.xml) -->
+  <div id="modalAddTimelineEvent" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="bg-white/95 backdrop-blur-2xl max-w-sm w-full rounded-3xl p-6 shadow-2xl space-y-4 border border-white/50">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+        <h3 class="font-bold text-base text-blue-900">Log Health Event</h3>
+        <button onclick="closeAddEventModal()" class="text-gray-400 hover:text-gray-600 text-lg w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <!-- Select Prescribed Medicine -->
+        <div id="boxPrescribedMedsSelect" class="space-y-1">
+          <label class="block font-bold text-blue-900 uppercase text-[10px]">Select Prescribed Medicine (Optional)</label>
+          <div id="listPrescribedMedsChips" class="flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Care Given Time -->
+        <div>
+          <label for="inputCareGivenTime" class="block font-bold text-gray-600 uppercase text-[10px]">Time Care Given (e.g. 08:30 AM)</label>
+          <input id="inputCareGivenTime" type="text" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-0.5 outline-none focus:ring-2 focus:ring-blue-600" placeholder="08:30 AM" />
+        </div>
+
+        <label class="block font-bold text-gray-600 uppercase text-[10px]">Select Category</label>
+        <div class="grid grid-cols-3 gap-2" id="timelineCategoryChips">
+          <button type="button" onclick="selectEventCategory('Food')" id="chipFood" class="event-chip py-2.5 px-3 rounded-xl border border-gray-200 text-gray-700 font-bold text-[11px] text-center hover:bg-blue-50 transition">🍲 Food</button>
+          <button type="button" onclick="selectEventCategory('Drink')" id="chipDrink" class="event-chip py-2.5 px-3 rounded-xl border border-gray-200 text-gray-700 font-bold text-[11px] text-center hover:bg-blue-50 transition">🥤 Drink</button>
+          <button type="button" onclick="selectEventCategory('Tablet')" id="chipTablet" class="event-chip py-2.5 px-3 rounded-xl border border-gray-200 text-gray-700 font-bold text-[11px] text-center hover:bg-blue-50 transition">💊 Tablet</button>
+          <button type="button" onclick="selectEventCategory('Injection')" id="chipInjection" class="event-chip py-2.5 px-3 rounded-xl border border-gray-200 text-gray-700 font-bold text-[11px] text-center hover:bg-blue-50 transition">💉 Injection</button>
+          <button type="button" onclick="selectEventCategory('Care Given')" id="chipCareGiven" class="event-chip py-2.5 px-3 rounded-xl border border-blue-600 bg-blue-600 text-white font-bold text-[11px] text-center transition">🩺 Care Given</button>
+        </div>
+
+        <div>
+          <label for="inputEventDetails" class="block font-bold text-gray-600 uppercase text-[10px] mt-1">Details / Remarks</label>
+          <textarea id="inputEventDetails" rows="3" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs mt-1 focus:ring-2 focus:ring-blue-600 outline-none" placeholder="e.g. Paracetamol 500mg given after meal..."></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="submitTimelineEvent()" class="py-3 bg-blue-700 text-white font-bold rounded-2xl text-xs shadow-md">SAVE EVENT</button>
+        <button onclick="closeAddEventModal()" class="py-3 bg-gray-100 text-gray-600 font-bold rounded-2xl text-xs">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Visit OTP Modal -->
+  <div id="modalOtp" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
+    <div class="bg-white max-w-xs w-full rounded-3xl p-6 shadow-2xl space-y-4">
+      <h3 class="font-bold text-base text-gray-900 text-center">Complete Visit</h3>
+      <label for="inputOtp" class="text-xs text-gray-500 text-center block">Enter 4-digit OTP provided by the patient</label>
+      <input id="inputOtp" type="number" maxlength="4" class="w-full text-center text-2xl font-mono tracking-widest py-3 border border-gray-300 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="••••" />
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="submitCompletionOtp()" class="py-3 bg-emerald-600 text-white text-xs font-bold rounded-2xl shadow-md">VERIFY</button>
+        <button onclick="closeOtpModal()" class="py-3 bg-gray-100 text-gray-600 text-xs font-bold rounded-2xl">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SCRIPT LOGIC -->
+  <script>
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8",
+      authDomain: "nivaraone-healthcare.firebaseapp.com",
+      projectId: "nivaraone-healthcare",
+      storageBucket: "nivaraone-healthcare.firebasestorage.app",
+      messagingSenderId: "698380209121"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let currentUser = null;
+    let currentNurseData = null;
+    let isOnDuty = false;
+    let watchLocationId = null;
+    let activeBooking = null;
+    let incomingBooking = null;
+    let selectedDetailBooking = null;
+    let selectedEventCategory = "Care Given";
+    let webMedicationCategory = "normal";
+    let webAssignmentsFilter = "today";
+    let cachedWebBookings = [];
+
+    // Leaflet Maps
+    let map = null;
+    let modalMap = null;
+    let nurseMarker = null;
+    let patientMarker = null;
+    let modalPatientMarker = null;
+    let currentNurseLat = 13.0827; // Default Chennai Lat
+    let currentNurseLng = 80.2707; // Default Chennai Lng
+
+    // DOM Elements
+    const authContainer = document.getElementById("authContainer");
+    const appContainer = document.getElementById("appContainer");
+    const bottomNav = document.getElementById("bottomNav");
+
+    // Toggle Password Visibility
+    function togglePasswordVisibility(inputId, eyeId) {
+      const input = document.getElementById(inputId);
+      const eye = document.getElementById(eyeId);
+      if (input.type === "password") {
+        input.type = "text";
+        eye.className = "fa-solid fa-eye-slash";
+      } else {
+        input.type = "password";
+        eye.className = "fa-solid fa-eye";
+      }
+    }
+
+    // Initialize Home Leaflet Map
+    function initMap() {
+      if (map) return;
+
+      map = L.map('map', {
+        zoomControl: true,
+        attributionControl: false
+      }).setView([currentNurseLat, currentNurseLng], 14);
+
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19
+      }).addTo(map);
+
+      nurseMarker = L.marker([currentNurseLat, currentNurseLng]).addTo(map)
+        .bindPopup("<b>Your Location</b>");
+
+      // Request exact device GPS position on load
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          currentNurseLat = pos.coords.latitude;
+          currentNurseLng = pos.coords.longitude;
+          if (map && nurseMarker) {
+            map.setView([currentNurseLat, currentNurseLng], 15);
+            nurseMarker.setLatLng([currentNurseLat, currentNurseLng]);
+          }
+        });
+      }
+    }
+
+    function centerMapOnNurse() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          currentNurseLat = pos.coords.latitude;
+          currentNurseLng = pos.coords.longitude;
+          if (map && nurseMarker) {
+            map.setView([currentNurseLat, currentNurseLng], 15);
+            nurseMarker.setLatLng([currentNurseLat, currentNurseLng]);
+          }
+        });
+      } else if (map && currentNurseLat && currentNurseLng) {
+        map.setView([currentNurseLat, currentNurseLng], 15);
+      }
+    }
+
+    // Toggle Auth Form (Login vs Signup)
+    function toggleAuthForm(mode) {
+      const cardLogin = document.getElementById("cardLogin");
+      const cardSignup = document.getElementById("cardSignup");
+      const errBox = document.getElementById("authError");
+      const errSignup = document.getElementById("signupError");
+      errBox.classList.add("hidden");
+      errSignup.classList.add("hidden");
+
+      if (mode === 'signup') {
+        cardLogin.classList.add("hidden");
+        cardSignup.classList.remove("hidden");
+      } else {
+        cardSignup.classList.add("hidden");
+        cardLogin.classList.remove("hidden");
+      }
+    }
+
+    // Login Form Listener
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const errBox = document.getElementById("authError");
+      errBox.classList.add("hidden");
+
+      try {
+        const res = await auth.signInWithEmailAndPassword(email, password);
+        const user = res.user;
+
+        if (!user.emailVerified) {
+          errBox.innerHTML = `Your email is not verified yet. Please click the verification link sent to your inbox.<br><button type="button" onclick="resendVerificationEmail()" class="mt-2 text-blue-700 font-bold underline">Resend Verification Email</button>`;
+          errBox.classList.remove("hidden");
+          await auth.signOut();
+          return;
+        }
+
+        currentUser = user;
+      } catch (err) {
+        errBox.innerText = err.message;
+        errBox.classList.remove("hidden");
+      }
+    });
+
+    // Resend Verification Email
+    async function resendVerificationEmail() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      if (!email || !password) {
+        alert("Please enter your email and password above to resend verification.");
+        return;
+      }
+      try {
+        const res = await auth.signInWithEmailAndPassword(email, password);
+        await res.user.sendEmailVerification();
+        await auth.signOut();
+        alert("Verification link resent to " + email + ". Please check your inbox!");
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    // Signup Form Listener
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const phone = document.getElementById("signupPhone").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const designation = document.getElementById("signupDesignation").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+      const confirmPassword = document.getElementById("signupConfirmPassword").value.trim();
+      const errSignup = document.getElementById("signupError");
+      errSignup.classList.add("hidden");
+
+      if (phone.length !== 10) {
+        errSignup.innerText = "Please enter a valid 10-digit phone number.";
+        errSignup.classList.remove("hidden");
+        return;
+      }
+
+      if (password.length < 6) {
+        errSignup.innerText = "Password must be at least 6 characters long.";
+        errSignup.classList.remove("hidden");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errSignup.innerText = "Passwords do not match!";
+        errSignup.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const res = await auth.createUserWithEmailAndPassword(email, password);
+        const user = res.user;
+
+        // Send Email Verification
+        await user.sendEmailVerification();
+
+        await db.collection("nurses").doc(user.uid).set({
+          name: name,
+          phone: phone,
+          email: email,
+          designation: designation,
+          onDuty: false,
+          currentLatitude: 0.0,
+          currentLongitude: 0.0,
+          rating: 5.0,
+          totalOrders: 0,
+          completedOrders: 0,
+          emailVerified: false,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        await auth.signOut();
+
+        alert("Account created! A verification email link has been sent to " + email + ". Please verify your email before logging in.");
+        toggleAuthForm('login');
+        document.getElementById("loginEmail").value = email;
+      } catch (err) {
+        errSignup.innerText = err.message;
+        errSignup.classList.remove("hidden");
+      }
+    });
+
+    // Firebase Auth State Observer
+    auth.onAuthStateChanged(async (user) => {
+      if (user && user.emailVerified) {
+        currentUser = user;
+        authContainer.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+        bottomNav.classList.remove("hidden");
+
+        setTimeout(() => {
+          initMap();
+        }, 100);
+
+        loadNurseProfile();
+        listenToOrders();
+        fetchAttendanceLocation();
+      } else {
+        currentUser = null;
+        if (watchLocationId) navigator.geolocation.clearWatch(watchLocationId);
+        authContainer.classList.remove("hidden");
+        appContainer.classList.add("hidden");
+        bottomNav.classList.add("hidden");
+      }
+    });
+
+    // Load Nurse Document
+    function loadNurseProfile() {
+      if (!currentUser) return;
+
+      db.collection("nurses").doc(currentUser.uid).onSnapshot((doc) => {
+        if (doc.exists) {
+          currentNurseData = doc.data();
+          document.getElementById("lblNurseName").innerText = "Welcome, " + (currentNurseData.name || "Nurse");
+          document.getElementById("lblNurseId").innerText = "ID: " + currentUser.uid.substring(0,6).toUpperCase();
+          document.getElementById("statRating").innerText = (currentNurseData.rating || 5.0).toFixed(1) + " ★";
+          document.getElementById("profName").innerText = currentNurseData.name || "Nurse";
+          document.getElementById("profPhone").innerText = currentNurseData.phone || "";
+
+          if (currentNurseData.onDuty !== undefined) {
+            isOnDuty = currentNurseData.onDuty;
+            updateDutyUI();
+          }
+        }
+      });
+    }
+
+    // Duty Toggle
+    function toggleDuty() {
+      if (activeBooking && isOnDuty) {
+        alert("You cannot go OFF DUTY while you have an active assignment.");
+        return;
+      }
+      isOnDuty = !isOnDuty;
+
+      db.collection("nurses").doc(currentUser.uid).update({
+        onDuty: isOnDuty
+      });
+
+      if (isOnDuty) {
+        startLocationTracking();
+      } else {
+        stopLocationTracking();
+      }
+      updateDutyUI();
+    }
+
+    function updateDutyUI() {
+      const btn = document.getElementById("btnDutyToggle");
+      const dot = document.getElementById("dotDuty");
+      const txt = document.getElementById("txtDuty");
+      const banner = document.getElementById("bannerDutyActive");
+
+      if (isOnDuty) {
+        btn.className = "px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-2 transition shadow bg-emerald-600 text-white";
+        txt.innerText = "ON DUTY";
+        banner.classList.remove("hidden");
+      } else {
+        btn.className = "px-4 py-2 rounded-full font-bold text-xs flex items-center space-x-2 transition shadow bg-red-500 text-white";
+        txt.innerText = "OFF DUTY";
+        banner.classList.add("hidden");
+      }
+    }
+
+    // Web Location Tracking (watchPosition)
+    function startLocationTracking() {
+      if ("geolocation" in navigator) {
+        watchLocationId = navigator.geolocation.watchPosition((pos) => {
+          if (!currentUser || !isOnDuty) return;
+
+          currentNurseLat = pos.coords.latitude;
+          currentNurseLng = pos.coords.longitude;
+
+          if (map && nurseMarker) {
+            nurseMarker.setLatLng([currentNurseLat, currentNurseLng]);
+          }
+
+          db.collection("nurses").doc(currentUser.uid).update({
+            currentLatitude: currentNurseLat,
+            currentLongitude: currentNurseLng,
+            accuracy: pos.coords.accuracy,
+            speed: pos.coords.speed || 0,
+            lastLocationUpdate: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }, (err) => {
+          console.error("GPS Watch Error:", err);
+        }, {
+          enableHighAccuracy: true,
+          maximumAge: 10000,
+          timeout: 20000
+        });
+      }
+    }
+
+    function stopLocationTracking() {
+      if (watchLocationId !== null) {
+        navigator.geolocation.clearWatch(watchLocationId);
+        watchLocationId = null;
+      }
+    }
+
+    // Web Assignments Filtering (Today / Upcoming / Past)
+    function switchWebAssignmentsTab(filter) {
+      webAssignmentsFilter = filter;
+      const btnToday = document.getElementById("btnWebAssToday");
+      const btnUpcoming = document.getElementById("btnWebAssUpcoming");
+      const btnPast = document.getElementById("btnWebAssPast");
+
+      if (btnToday && btnUpcoming && btnPast) {
+        [btnToday, btnUpcoming, btnPast].forEach(btn => {
+          btn.className = "py-2.5 rounded-xl font-bold text-[11px] text-gray-600 transition";
+        });
+
+        if (filter === 'today') btnToday.className = "py-2.5 rounded-xl font-bold text-[11px] bg-blue-700 text-white shadow-sm transition";
+        else if (filter === 'upcoming') btnUpcoming.className = "py-2.5 rounded-xl font-bold text-[11px] bg-blue-700 text-white shadow-sm transition";
+        else btnPast.className = "py-2.5 rounded-xl font-bold text-[11px] bg-blue-700 text-white shadow-sm transition";
+      }
+
+      renderWebAssignmentsList();
+    }
+
+    function getWebAssignmentCategory(item) {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const status = (item.dayStatus || item.status || 'pending').toLowerCase();
+      const itemDate = item.date ? item.date.trim() : '';
+
+      if (itemDate) {
+        if (itemDate === todayStr) {
+          // Today's shift stays in TODAY tab for the entire day (shows COMPLETED if finished)
+          return 'today';
+        } else if (itemDate > todayStr) {
+          if (status === 'completed' || status === 'cancelled') return 'past';
+          return 'upcoming';
+        } else {
+          // Past date (before today) moves to PAST tab automatically
+          return 'past';
+        }
+      }
+
+      if (status === 'completed' || status === 'cancelled') return 'past';
+      return 'today';
+    }
+
+    function renderWebAssignmentsList() {
+      let todayCount = 0;
+      let upcomingCount = 0;
+      let pastCount = 0;
+      let html = "";
+
+      cachedWebBookings.forEach(data => {
+        const cat = getWebAssignmentCategory(data);
+        if (cat === 'today') todayCount++;
+        else if (cat === 'upcoming') upcomingCount++;
+        else pastCount++;
+
+        if (cat === webAssignmentsFilter) {
+          const dayBadge = data.dayNumber ? `Day ${data.dayNumber} • ${data.date} (${data.dayName || ''}) • ${data.shiftTiming || ''}` : '';
+
+          html += `
+            <div onclick="openAssignmentDetailModalById('${data.id}')" class="glass-card p-4 rounded-2xl shadow-sm space-y-2 cursor-pointer hover:bg-blue-50/50 transition">
+              ${dayBadge ? `<div class="bg-blue-50 text-blue-800 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-blue-100">${dayBadge}</div>` : ''}
+              <div class="flex justify-between items-center text-xs">
+                <div>
+                  <p class="font-bold text-gray-900 text-sm">${data.patientName || "Patient"}</p>
+                  <p class="text-blue-700 font-semibold text-[11px]">${data.serviceType || "Home Care"}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full font-bold uppercase text-[10px] ${data.dayStatus === 'completed' || data.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${data.dayStatus || data.status}</span>
+              </div>
+              <p class="text-[11px] text-gray-600"><i class="fa-solid fa-location-dot text-red-500 mr-1.5"></i>${data.address || ''}</p>
+            </div>
+          `;
+        }
+      });
+
+      const btnToday = document.getElementById("btnWebAssToday");
+      const btnUpcoming = document.getElementById("btnWebAssUpcoming");
+      const btnPast = document.getElementById("btnWebAssPast");
+
+      if (btnToday) btnToday.innerText = `TODAY (${todayCount})`;
+      if (btnUpcoming) btnUpcoming.innerText = `UPCOMING (${upcomingCount})`;
+      if (btnPast) btnPast.innerText = `PAST (${pastCount})`;
+
+      const listElem = document.getElementById("listAssignments");
+      if (listElem) listElem.innerHTML = html || `<p class="text-xs text-gray-400 text-center py-8">No ${webAssignmentsFilter} assignments</p>`;
+    }
+
+    // Real-time Orders Listener
+    function listenToOrders() {
+      if (!currentUser) return;
+
+      db.collection("bookings")
+        .onSnapshot((snapshot) => {
+          let todayCompleted = 0;
+          let active = null;
+          let incoming = null;
+          cachedWebBookings = [];
+
+          snapshot.forEach((doc) => {
+            const data = doc.data();
+            data.id = doc.id;
+
+            const schedule = data.dailySchedule || [];
+            if (schedule.length > 0) {
+              schedule.forEach(day => {
+                if (day.nurseId === currentUser.uid) {
+                  const dayItem = Object.assign({}, data, {
+                    dayNumber: day.dayNumber,
+                    date: day.date,
+                    dayName: day.dayName,
+                    shiftTiming: day.shiftTiming,
+                    dayStatus: day.status || 'pending',
+                    dayOtp: day.otp
+                  });
+                  cachedWebBookings.push(dayItem);
+                }
+              });
+            } else if (data.nurseId === currentUser.uid) {
+              cachedWebBookings.push(data);
+            }
+
+            if (data.nurseId === currentUser.uid) {
+              if (data.status === "completed") {
+                todayCompleted++;
+              } else if (data.status === "confirmed") {
+                incoming = data;
+              } else if (data.status === "accepted" || data.status === "in_progress") {
+                active = data;
+              }
+            }
+          });
+
+          document.getElementById("statToday").innerText = todayCompleted;
+          renderWebAssignmentsList();
+
+          if (active) {
+            activeBooking = active;
+            document.getElementById("statActive").innerText = "1";
+            document.getElementById("actPatientName").innerText = active.patientName || "Patient";
+            document.getElementById("actAddress").innerText = active.address || "Patient Address";
+            document.getElementById("cardActiveOrder").classList.remove("hidden");
+            document.getElementById("cardIncoming").classList.add("hidden");
+            document.getElementById("cardNoOrders").classList.add("hidden");
+
+            const btnStart = document.getElementById("btnStartCare");
+            const btnComp = document.getElementById("btnCompleteVisit");
+            const statusSub = document.getElementById("actStatusSubtext");
+
+            if (active.status === "accepted") {
+              if (btnStart) btnStart.classList.remove("hidden");
+              if (btnComp) btnComp.classList.add("hidden");
+              if (statusSub) statusSub.innerText = "Accepted (Ready)";
+            } else {
+              if (btnStart) btnStart.classList.add("hidden");
+              if (btnComp) btnComp.classList.remove("hidden");
+              if (statusSub) statusSub.innerText = "In Progress";
+            }
+
+            if (map && active.latitude && active.longitude) {
+              const patientLoc = [active.latitude, active.longitude];
+              if (!patientMarker) {
+                patientMarker = L.marker(patientLoc).addTo(map)
+                  .bindPopup("<b>" + (active.patientName || "Patient") + "</b><br>" + (active.address || ""));
+              } else {
+                patientMarker.setLatLng(patientLoc);
+              }
+            }
+          } else if (incoming && isOnDuty) {
+            incomingBooking = incoming;
+            document.getElementById("incPatientName").innerText = incoming.patientName || "Patient";
+            document.getElementById("incServiceType").innerText = incoming.serviceType || "Home Visit";
+            document.getElementById("incAddress").innerText = incoming.address || "";
+            document.getElementById("cardIncoming").classList.remove("hidden");
+            document.getElementById("cardActiveOrder").classList.add("hidden");
+            document.getElementById("cardNoOrders").classList.add("hidden");
+          } else {
+            activeBooking = null;
+            incomingBooking = null;
+            document.getElementById("statActive").innerText = "None";
+            document.getElementById("cardActiveOrder").classList.add("hidden");
+            document.getElementById("cardIncoming").classList.add("hidden");
+            document.getElementById("cardNoOrders").classList.remove("hidden");
+            if (patientMarker) {
+              map.removeLayer(patientMarker);
+              patientMarker = null;
+            }
+          }
+        });
+    }
+
+    // Start Care Visit
+    function startCareVisit() {
+      if (!activeBooking) return;
+      db.collection("bookings").doc(activeBooking.id).update({
+        status: "in_progress",
+        startedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(() => {
+        alert("Care started! Status updated to 'In Progress' for Admin.");
+      });
+    }
+
+    // Openable Assignment Detail Modal (Full Parity)
+    function openAssignmentDetailModal(data) {
+      if (!data) return;
+      selectedDetailBooking = data;
+
+      document.getElementById("dtlStatusChip").innerText = (data.status || 'ASSIGNMENT').toUpperCase();
+      document.getElementById("dtlOrderId").innerText = "ID: " + (data.id || '------').substring(0, 8);
+      document.getElementById("dtlPatientName").innerText = data.patientName || "Patient Name";
+      document.getElementById("dtlPatientAgeGender").innerText = (data.patientAge || '—') + " / " + (data.patientGender || '—');
+      document.getElementById("dtlPatientPhone").innerText = data.patientPhone || "+91 ----------";
+      document.getElementById("dtlServiceType").innerText = data.serviceType || "Home Care Visit";
+      document.getElementById("dtlAddress").innerText = data.address || "Address not provided";
+
+      document.getElementById("dtlDiagnosis").innerText = data.diagnosis || data.notes || "—";
+      document.getElementById("dtlNotes").innerText = data.presentHistory || data.notes || "—";
+      document.getElementById("dtlPastHistory").innerText = data.pastHistory || "—";
+
+      document.getElementById("modalAssignmentDetail").classList.remove("hidden");
+
+      // Load Modal Embedded Map
+      setTimeout(() => {
+        initModalMap(data.latitude || currentNurseLat, data.longitude || currentNurseLng, data.patientName || "Patient");
+      }, 200);
+
+      // Load Existing Vitals, Medication Notes & Timeline
+      loadVitalsFromFirebase(data.id);
+      renderWebMedicationNotes();
+      loadTimelineFromFirebase(data.id);
+    }
+
+    function openAssignmentDetailModalById(bookingId) {
+      db.collection("bookings").doc(bookingId).get().then((doc) => {
+        if (doc.exists) {
+          const data = doc.data();
+          data.id = doc.id;
+          openAssignmentDetailModal(data);
+        }
+      });
+    }
+
+    function closeAssignmentDetailModal() {
+      document.getElementById("modalAssignmentDetail").classList.add("hidden");
+      selectedDetailBooking = null;
+    }
+
+    function switchModalTab(tabName) {
+      ["Info", "Medication", "Vitals", "Timeline"].forEach((t) => {
+        document.getElementById("msec" + t).classList.add("hidden");
+        document.getElementById("mtab" + t).className = "pb-2 hover:text-gray-600 whitespace-nowrap";
+      });
+
+      document.getElementById("msec" + tabName).classList.remove("hidden");
+      document.getElementById("mtab" + tabName).className = "pb-2 text-blue-700 border-b-2 border-blue-700 font-bold whitespace-nowrap";
+
+      if (tabName === "Info" && modalMap) {
+        setTimeout(() => { modalMap.invalidateSize(); }, 200);
+      }
+    }
+
+    // Web Medication Notes
+    function switchWebMedicationCategory(cat) {
+      webMedicationCategory = cat;
+      const btnNormal = document.getElementById("btnWebMedNormal");
+      const btnSpecial = document.getElementById("btnWebMedSpecial");
+
+      if (cat === 'normal') {
+        btnNormal.className = "py-2 rounded-lg font-bold text-[11px] bg-blue-700 text-white shadow-sm transition";
+        btnSpecial.className = "py-2 rounded-lg font-bold text-[11px] text-gray-600 transition";
+      } else {
+        btnSpecial.className = "py-2 rounded-lg font-bold text-[11px] bg-blue-700 text-white shadow-sm transition";
+        btnNormal.className = "py-2 rounded-lg font-bold text-[11px] text-gray-600 transition";
+      }
+
+      renderWebMedicationNotes();
+    }
+
+    function renderWebMedicationNotes() {
+      if (!selectedDetailBooking) return;
+      const meds = selectedDetailBooking.medicationNotes || [];
+      const genNotes = selectedDetailBooking.generalMedicationNotes || "";
+
+      let normalCount = 0;
+      let specialCount = 0;
+      let html = "";
+
+      meds.forEach((m, idx) => {
+        const cat = (m.category || 'normal').toLowerCase();
+        if (cat === 'special') specialCount++;
+        else normalCount++;
+
+        if (cat === webMedicationCategory) {
+          const type = m.type || 'Tab';
+          let typeColor = 'bg-amber-100 text-amber-800';
+          if (type === 'Inj') typeColor = 'bg-blue-100 text-blue-800';
+          else if (type === 'Syp') typeColor = 'bg-orange-100 text-orange-800';
+          else if (type === 'Cap') typeColor = 'bg-purple-100 text-purple-800';
+
+          const timingList = m.timing || [];
+          const timingSummary = m.timingSummary || (
+            (timingList.includes("Morning") ? "1" : "0") + "-" +
+            (timingList.includes("Afternoon") ? "1" : "0") + "-" +
+            (timingList.includes("Evening") ? "1" : "0") + "-" +
+            (timingList.includes("Night") ? "1" : "0")
+          );
+
+          html += `
+            <div class="bg-gray-50/90 p-3.5 rounded-2xl border border-gray-100 space-y-2">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                  <span class="font-bold text-gray-800 text-xs">${idx + 1}.</span>
+                  <span class="px-2 py-0.5 rounded-md font-bold text-[10px] uppercase ${typeColor}">${type}</span>
+                  <span class="font-bold text-gray-900 text-xs">${m.name || 'Medicine'}</span>
+                </div>
+                <span class="bg-blue-50 text-blue-700 font-bold text-[10px] px-2 py-0.5 rounded-md border border-blue-100">${m.dosage || m.dosageValue || ''}</span>
+              </div>
+
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-mono font-bold bg-gray-200 text-gray-800 px-2 py-0.5 rounded-md">${timingSummary}</span>
+                <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">${m.foodRelation || ''}</span>
+              </div>
+
+              ${m.notes ? `<div class="bg-white p-2 rounded-xl border border-gray-200/80 text-[10px] text-gray-600"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>${m.notes}</div>` : ''}
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById("btnWebMedNormal").innerText = `Normal (${normalCount})`;
+      document.getElementById("btnWebMedSpecial").innerText = `Special (${specialCount})`;
+      document.getElementById("listMedicationNotes").innerHTML = html || `<p class="text-xs text-gray-400 text-center py-6">No ${webMedicationCategory} medication notes</p>`;
+
+      const genBox = document.getElementById("boxGeneralMedNotes");
+      const genTxt = document.getElementById("lblGeneralMedNotesText");
+      if (genNotes && genNotes.trim()) {
+        genBox.classList.remove("hidden");
+        genTxt.innerText = genNotes;
+      } else {
+        genBox.classList.add("hidden");
+      }
+    }
+
+    // Modal Embedded Map
+    function initModalMap(lat, lng, title) {
+      if (!modalMap) {
+        modalMap = L.map('modalMap', {
+          zoomControl: true,
+          attributionControl: false
+        }).setView([lat, lng], 14);
+
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19
+        }).addTo(modalMap);
+
+        modalPatientMarker = L.marker([lat, lng]).addTo(modalMap)
+          .bindPopup("<b>" + title + "</b>");
+      } else {
+        modalMap.setView([lat, lng], 14);
+        if (modalPatientMarker) modalPatientMarker.setLatLng([lat, lng]);
+        modalMap.invalidateSize();
+      }
+    }
+
+    // Vitals Logic
+    function loadVitalsFromFirebase(bookingId) {
+      db.collection("bookings").doc(bookingId).collection("vitals")
+        .orderBy("timestamp", "desc")
+        .limit(1)
+        .onSnapshot((snapshot) => {
+          if (!snapshot.empty) {
+            const data = snapshot.docs[0].data();
+            document.getElementById("inputBP").value = data.bp || "";
+            document.getElementById("inputPulse").value = data.pulse || "";
+            document.getElementById("inputTemp").value = data.temp || "";
+            document.getElementById("inputSpO2").value = data.spo2 || "";
+            document.getElementById("inputSugar").value = data.sugar || "";
+            document.getElementById("inputWeight").value = data.weight || "";
+            document.getElementById("inputVitalNotes").value = data.notes || "";
+            document.getElementById("lblVitalsLastUpdate").innerText = "Last updated: " + (data.timestamp ? new Date(data.timestamp.toDate()).toLocaleTimeString() : "Just now");
+          } else {
+            document.getElementById("inputBP").value = "";
+            document.getElementById("inputPulse").value = "";
+            document.getElementById("inputTemp").value = "";
+            document.getElementById("inputSpO2").value = "";
+            document.getElementById("inputSugar").value = "";
+            document.getElementById("inputWeight").value = "";
+            document.getElementById("inputVitalNotes").value = "";
+            document.getElementById("lblVitalsLastUpdate").innerText = "Not recorded";
+          }
+        });
+    }
+
+    function saveVitalsToFirebase() {
+      if (!selectedDetailBooking) return;
+      const bp = document.getElementById("inputBP").value.trim();
+      const pulse = document.getElementById("inputPulse").value.trim();
+      const temp = document.getElementById("inputTemp").value.trim();
+      const spo2 = document.getElementById("inputSpO2").value.trim();
+      const sugar = document.getElementById("inputSugar").value.trim();
+      const weight = document.getElementById("inputWeight").value.trim();
+      const notes = document.getElementById("inputVitalNotes").value.trim();
+
+      db.collection("bookings").doc(selectedDetailBooking.id).collection("vitals").add({
+        bp: bp,
+        pulse: pulse,
+        temp: temp,
+        spo2: spo2,
+        sugar: sugar,
+        weight: weight,
+        notes: notes,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(() => {
+        alert("Vitals saved successfully!");
+      });
+    }
+
+    // Timeline Logic
+    function loadTimelineFromFirebase(bookingId) {
+      db.collection("bookings").doc(bookingId).collection("timeline")
+        .orderBy("timestamp", "desc")
+        .onSnapshot((snapshot) => {
+          let html = "";
+          snapshot.forEach((doc) => {
+            const data = doc.data();
+            const careTime = data.careGivenTime || (data.timestamp ? new Date(data.timestamp.toDate()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '');
+            const entryTime = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
+
+            html += `
+              <div class="bg-gray-50 p-3 rounded-xl border border-gray-100 space-y-1.5 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-blue-800 uppercase text-[10px] bg-blue-100 px-2 py-0.5 rounded-full">${data.type || 'Event'}</span>
+                  <span class="text-[10px] text-gray-400 font-mono">Entry: ${entryTime}</span>
+                </div>
+                ${careTime ? `<div class="text-[11px] font-bold text-blue-900"><i class="fa-solid fa-clock text-blue-600 mr-1"></i>Care Time: ${careTime}</div>` : ''}
+                <p class="text-gray-700 text-xs">${data.details || ''}</p>
+              </div>
+            `;
+          });
+          document.getElementById("listTimelineEvents").innerHTML = html || '<p class="text-xs text-gray-400 text-center py-4">No events logged yet</p>';
+        });
+    }
+
+    function showAddEventPrompt() {
+      if (!selectedDetailBooking) return;
+      document.getElementById("inputEventDetails").value = "";
+
+      const now = new Date();
+      document.getElementById("inputCareGivenTime").value = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+      const meds = selectedDetailBooking.medicationNotes || [];
+      const boxMeds = document.getElementById("boxPrescribedMedsSelect");
+      const listMeds = document.getElementById("listPrescribedMedsChips");
+
+      if (meds.length > 0) {
+        boxMeds.classList.remove("hidden");
+        let html = "";
+        meds.forEach((m) => {
+          html += `
+            <button type="button" onclick="selectPrescribedMedicineForTimeline('${m.name}', '${m.dosage || m.dosageValue || ''}', '${m.type || 'Tab'}')" class="py-1.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-xl font-bold text-[10px] whitespace-nowrap shadow-sm transition">
+              ${m.name} (${m.dosage || m.dosageValue || ''})
+            </button>
+          `;
+        });
+        listMeds.innerHTML = html;
+      } else {
+        boxMeds.classList.add("hidden");
+      }
+
+      selectEventCategory("Care Given");
+      document.getElementById("modalAddTimelineEvent").classList.remove("hidden");
+    }
+
+    function selectPrescribedMedicineForTimeline(name, dosage, type) {
+      document.getElementById("inputEventDetails").value = name + " - " + dosage;
+      const lowerType = type.toLowerCase();
+      if (lowerType.includes("inj")) {
+        selectEventCategory("Injection");
+      } else if (lowerType.includes("tab") || lowerType.includes("cap")) {
+        selectEventCategory("Tablet");
+      } else {
+        selectEventCategory("Care Given");
+      }
+    }
+
+    function closeAddEventModal() {
+      document.getElementById("modalAddTimelineEvent").classList.add("hidden");
+    }
+
+    function selectEventCategory(category) {
+      selectedEventCategory = category;
+      const categories = ["Food", "Drink", "Tablet", "Injection", "Care Given"];
+      categories.forEach((cat) => {
+        const chip = document.getElementById("chip" + cat.replace(/\s+/g, ''));
+        if (chip) {
+          if (cat === category) {
+            chip.className = "event-chip py-2.5 px-3 rounded-xl border border-blue-600 bg-blue-600 text-white font-bold text-[11px] text-center transition shadow-sm";
+          } else {
+            chip.className = "event-chip py-2.5 px-3 rounded-xl border border-gray-200 text-gray-700 font-bold text-[11px] text-center hover:bg-blue-50 transition";
+          }
+        }
+      });
+    }
+
+    function submitTimelineEvent() {
+      if (!selectedDetailBooking) return;
+      const details = document.getElementById("inputEventDetails").value.trim();
+      const careGivenTime = document.getElementById("inputCareGivenTime").value.trim();
+
+      if (!details) {
+        alert("Please enter event details!");
+        return;
+      }
+
+      db.collection("bookings").doc(selectedDetailBooking.id).collection("timeline").add({
+        type: selectedEventCategory,
+        details: details,
+        careGivenTime: careGivenTime,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(() => {
+        closeAddEventModal();
+      });
+    }
+
+    // Clinical Notes Editing Logic
+    function showEditClinicalNotesPrompt() {
+      if (!selectedDetailBooking) return;
+      document.getElementById("inputDiagnosis").value = selectedDetailBooking.diagnosis || "";
+      document.getElementById("inputPresentHistory").value = selectedDetailBooking.presentHistory || selectedDetailBooking.notes || "";
+      document.getElementById("inputPastHistory").value = selectedDetailBooking.pastHistory || "";
+      document.getElementById("modalEditClinicalNotes").classList.remove("hidden");
+    }
+
+    function closeEditClinicalNotesModal() {
+      document.getElementById("modalEditClinicalNotes").classList.add("hidden");
+    }
+
+    function submitClinicalNotes() {
+      if (!selectedDetailBooking) return;
+      const diagnosis = document.getElementById("inputDiagnosis").value.trim();
+      const presentHistory = document.getElementById("inputPresentHistory").value.trim();
+      const pastHistory = document.getElementById("inputPastHistory").value.trim();
+
+      db.collection("bookings").doc(selectedDetailBooking.id).update({
+        diagnosis: diagnosis,
+        presentHistory: presentHistory,
+        pastHistory: pastHistory,
+        notes: presentHistory || diagnosis
+      }).then(() => {
+        document.getElementById("dtlDiagnosis").innerText = diagnosis || "—";
+        document.getElementById("dtlNotes").innerText = presentHistory || "—";
+        document.getElementById("dtlPastHistory").innerText = pastHistory || "—";
+        selectedDetailBooking.diagnosis = diagnosis;
+        selectedDetailBooking.presentHistory = presentHistory;
+        selectedDetailBooking.pastHistory = pastHistory;
+        closeEditClinicalNotesModal();
+        alert("Clinical notes updated successfully!");
+      });
+    }
+
+    function openModalNavigation() {
+      if (!selectedDetailBooking) return;
+      const url = `https://www.google.com/maps/dir/?api=1&destination=${selectedDetailBooking.latitude || ''},${selectedDetailBooking.longitude || ''}`;
+      window.open(url, "_blank");
+    }
+
+    function callModalPatient() {
+      if (selectedDetailBooking && selectedDetailBooking.patientPhone) {
+        window.location.href = "tel:" + selectedDetailBooking.patientPhone;
+      }
+    }
+
+    // Actions
+    function acceptOrder() {
+      if (!incomingBooking) return;
+      db.collection("bookings").doc(incomingBooking.id).update({
+        status: "accepted",
+        acceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    function declineOrder() {
+      document.getElementById("cardIncoming").classList.add("hidden");
+    }
+
+    function openNavigation() {
+      if (!activeBooking) return;
+      const url = `https://www.google.com/maps/dir/?api=1&destination=${activeBooking.latitude},${activeBooking.longitude}`;
+      window.open(url, "_blank");
+    }
+
+    function callPatient() {
+      if (activeBooking && activeBooking.patientPhone) {
+        window.location.href = "tel:" + activeBooking.patientPhone;
+      }
+    }
+
+    // OTP Modal
+    function openOtpModal() {
+      document.getElementById("modalOtp").classList.remove("hidden");
+    }
+
+    function closeOtpModal() {
+      document.getElementById("modalOtp").classList.add("hidden");
+    }
+
+    function submitCompletionOtp() {
+      const enteredOtp = document.getElementById("inputOtp").value.trim();
+      if (!activeBooking) return;
+
+      if (enteredOtp == activeBooking.otp) {
+        db.collection("bookings").doc(activeBooking.id).update({
+          status: "completed",
+          completedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(() => {
+          alert("Visit completed successfully!");
+          closeOtpModal();
+        });
+      } else {
+        alert("Invalid OTP. Please try again.");
+      }
+    }
+
+    // Attendance GPS & Real-time Punch In/Out Sync
+    let attendanceUnsub = null;
+    let currentGpsLat = 13.0827;
+    let currentGpsLng = 80.2707;
+    let currentGpsAddr = "Chennai, Tamil Nadu";
+
+    function fetchAttendanceLocation() {
+      if (!currentUser) return;
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayDocId = currentUser.uid + "_" + todayStr.replace(/-/g, "");
+
+      // Listen to today's attendance document in real time
+      if (attendanceUnsub) attendanceUnsub();
+      attendanceUnsub = db.collection("attendance").doc(todayDocId).onSnapshot((doc) => {
+        const punchInTxt = document.getElementById("punchInText");
+        const punchInLoc = document.getElementById("punchInLocText");
+        const punchOutTxt = document.getElementById("punchOutText");
+        const punchOutLoc = document.getElementById("punchOutLocText");
+        const totalHrsTxt = document.getElementById("lblAttTotalHours");
+        const badgeDuty = document.getElementById("badgeAttDutyStatus");
+
+        if (doc.exists) {
+          const data = doc.data();
+
+          if (data.punchInTime) {
+            const inDate = data.punchInTime.toDate ? data.punchInTime.toDate() : new Date(data.punchInTime);
+            if (punchInTxt) punchInTxt.innerHTML = `<i class="fa-solid fa-circle-arrow-right text-emerald-600 mr-1.5"></i>Punch In: <span class="font-bold text-gray-900">${inDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+            if (punchInLoc) punchInLoc.innerText = data.punchInAddress || (data.punchInLat ? `GPS: ${Number(data.punchInLat).toFixed(4)}, ${Number(data.punchInLng).toFixed(4)}` : "Recorded");
+          }
+
+          if (data.punchOutTime) {
+            const outDate = data.punchOutTime.toDate ? data.punchOutTime.toDate() : new Date(data.punchOutTime);
+            if (punchOutTxt) punchOutTxt.innerHTML = `<i class="fa-solid fa-circle-arrow-left text-red-600 mr-1.5"></i>Punch Out: <span class="font-bold text-gray-900">${outDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+            if (punchOutLoc) punchOutLoc.innerText = data.punchOutAddress || (data.punchOutLat ? `GPS: ${Number(data.punchOutLat).toFixed(4)}, ${Number(data.punchOutLng).toFixed(4)}` : "Recorded");
+            if (badgeDuty) {
+              badgeDuty.innerText = "SHIFT DONE";
+              badgeDuty.className = "bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase";
+            }
+          } else if (data.punchInTime) {
+            if (badgeDuty) {
+              badgeDuty.innerText = "ON DUTY (PUNCHED IN)";
+              badgeDuty.className = "bg-blue-100 text-blue-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase";
+            }
+          }
+
+          if (data.totalHours) {
+            if (totalHrsTxt) totalHrsTxt.innerText = `${data.totalHours} hrs worked`;
+          } else if (data.punchInTime && !data.punchOutTime) {
+            const inD = data.punchInTime.toDate ? data.punchInTime.toDate() : new Date(data.punchInTime);
+            const diffMs = Date.now() - inD.getTime();
+            const hrs = (diffMs / (1000 * 60 * 60)).toFixed(1);
+            if (totalHrsTxt) totalHrsTxt.innerText = `${hrs} hrs active`;
+          }
+        }
+      });
+
+      // Update current location display
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          currentGpsLat = pos.coords.latitude;
+          currentGpsLng = pos.coords.longitude;
+          currentGpsAddr = `Chennai (GPS: ${currentGpsLat.toFixed(4)}, ${currentGpsLng.toFixed(4)})`;
+          const locElem = document.getElementById("attLocation");
+          if (locElem) locElem.innerHTML = `<i class="fa-solid fa-location-crosshairs text-blue-600 mr-1"></i>${currentGpsAddr}`;
+        }, () => {
+          const locElem = document.getElementById("attLocation");
+          if (locElem) locElem.innerText = "Chennai, Tamil Nadu (GPS Active)";
+        });
+      }
+    }
+
+    async function handlePunchIn() {
+      if (!currentUser) return;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayDocId = currentUser.uid + "_" + todayStr.replace(/-/g, "");
+
+      const performPunch = (lat, lng) => {
+        const nurseName = currentNurseData ? (currentNurseData.name || currentNurseData.fullName || "Nurse") : "Nurse";
+        const addrStr = `Chennai (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+
+        const record = {
+          nurseId: currentUser.uid,
+          nurseName: nurseName,
+          date: todayStr,
+          punchInTime: firebase.firestore.FieldValue.serverTimestamp(),
+          punchInLat: lat,
+          punchInLng: lng,
+          punchInAddress: addrStr,
+          status: "present",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        db.collection("attendance").doc(todayDocId).set(record, { merge: true })
+          .then(() => {
+            db.collection("nurses").doc(currentUser.uid).update({
+              onDuty: true,
+              lastDutyOn: firebase.firestore.FieldValue.serverTimestamp(),
+              currentLatitude: lat,
+              currentLongitude: lng
+            });
+            alert("Punched In Successfully! Status set to ON DUTY.");
+          })
+          .catch((err) => {
+            alert("Punch In Error: " + err.message);
+          });
+      };
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => performPunch(pos.coords.latitude, pos.coords.longitude),
+          () => performPunch(currentGpsLat, currentGpsLng)
+        );
+      } else {
+        performPunch(currentGpsLat, currentGpsLng);
+      }
+    }
+
+    async function handlePunchOut() {
+      if (!currentUser) return;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayDocId = currentUser.uid + "_" + todayStr.replace(/-/g, "");
+
+      const performPunchOut = async (lat, lng) => {
+        const addrStr = `Chennai (GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+
+        try {
+          const attDoc = await db.collection("attendance").doc(todayDocId).get();
+          let totalHours = 0;
+
+          if (attDoc.exists && attDoc.data().punchInTime) {
+            const inTime = attDoc.data().punchInTime.toDate ? attDoc.data().punchInTime.toDate() : new Date(attDoc.data().punchInTime);
+            const diffMs = Date.now() - inTime.getTime();
+            if (diffMs > 0) {
+              totalHours = parseFloat((diffMs / (1000 * 60 * 60)).toFixed(2));
+            }
+          }
+
+          const updateData = {
+            nurseId: currentUser.uid,
+            nurseName: currentNurseData ? (currentNurseData.name || "Nurse") : "Nurse",
+            date: todayStr,
+            punchOutTime: firebase.firestore.FieldValue.serverTimestamp(),
+            punchOutLat: lat,
+            punchOutLng: lng,
+            punchOutAddress: addrStr,
+            status: "completed",
+            totalHours: totalHours,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+
+          await db.collection("attendance").doc(todayDocId).set(updateData, { merge: true });
+
+          await db.collection("nurses").doc(currentUser.uid).update({
+            onDuty: false,
+            lastDutyOff: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          alert(`Punched Out Successfully! Total hours: ${totalHours > 0 ? totalHours + " hrs" : "Shift completed"}.`);
+        } catch (err) {
+          alert("Punch Out Error: " + err.message);
+        }
+      };
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => performPunchOut(pos.coords.latitude, pos.coords.longitude),
+          () => performPunchOut(currentGpsLat, currentGpsLng)
+        );
+      } else {
+        performPunchOut(currentGpsLat, currentGpsLng);
+      }
+    }
+
+    // Tabs Switcher
+    function switchTab(tabName) {
+      ["Home", "Assignments", "Attendance", "Profile"].forEach((t) => {
+        document.getElementById("tab" + t).classList.add("hidden");
+        document.getElementById("nav" + t).className = "flex flex-col items-center text-gray-400 text-xs font-bold space-y-1";
+      });
+
+      document.getElementById("tab" + tabName).classList.remove("hidden");
+      document.getElementById("nav" + tabName).className = "flex flex-col items-center text-blue-700 text-xs font-bold space-y-1";
+
+      if (tabName === "Home" && map) {
+        setTimeout(() => { map.invalidateSize(); }, 200);
+      }
+    }
+
+    function handleLogout() {
+      if (confirm("Are you sure you want to logout?")) {
+        auth.signOut();
+      }
+    }
+  </script>
+</body>
+</html>

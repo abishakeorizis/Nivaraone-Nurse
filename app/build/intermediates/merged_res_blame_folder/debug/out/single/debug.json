@@ -1,0 +1,586 @@
+[
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_order_card.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_order_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_edit_white.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_edit_white.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_notification.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_notification.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_soft_blue.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_soft_blue.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_fragment_home.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_otp_verification.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_otp_verification.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_lock.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_lock.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\raw_welcome.mp4.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\raw\\welcome.mp4"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_status_accepted.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_status_accepted.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_item_medication_note.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_medication_note.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-hdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-hdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_card_gold.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_card_gold.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\color_bg_chip_choice.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\color\\bg_chip_choice.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\font_poppins_medium.ttf.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\font\\poppins_medium.ttf"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_circle_grey.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_circle_grey.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_punch_out.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_punch_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_divider_line.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\divider_line.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_logo.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_logo.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_patient_details_sheet.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_patient_details_sheet.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_turn_on_duty.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_turn_on_duty.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_card_blue.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_card_blue.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_history.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\navigation_nav_graph.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\navigation\\nav_graph.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_chevron_right.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_chevron_right.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_nav_item.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_nav_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_camera.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_camera.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_item_attendance_history.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_attendance_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_pin.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_pin.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_order_detail.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_order_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_logo_nivara1.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\logo_nivara1.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_gradient_header_green.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_gradient_header_green.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_care_logo.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\care_logo.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\menu\\bottom_nav_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_clipboard_check.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_clipboard_check.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_female_dp.jpg.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\female_dp.jpg"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_circle_blue.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_circle_blue.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\xml_nav_icon_color.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\xml\\nav_icon_color.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_status_cancelled.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_status_cancelled.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\raw_welcome_video.mp4.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\raw\\welcome_video.mp4"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_item_timeline.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_timeline.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\font_poppins_semibold.ttf.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\font\\poppins_semibold.ttf"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_soft_red_square.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_soft_red_square.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_deco_pulse.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_deco_pulse.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-hdpi\\ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_duty_toggle_on.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_duty_toggle_on.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_daily_roster_sheet.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_daily_roster_sheet.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_nav_profile.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_nav_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_soft_blue_square.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_soft_blue_square.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_item_daily_roster.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_daily_roster.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_logo_chip.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_logo_chip.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_alert.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_alert.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_header_chip.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_header_chip.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_help.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_help.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_circle_white.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_circle_white.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_edit.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_edit.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-hdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\color_nav_text_color.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\color\\nav_text_color.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_decline_btn.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_decline_btn.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xxxhdpi\\ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_location_disclosure.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_location_disclosure.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_button_primary.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_button_primary.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\font_poppins.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\font\\poppins.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_punch_in.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_punch_in.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_gradient_header.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_gradient_header.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_duty_toggle_off.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_duty_toggle_off.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_facebook.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_facebook.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_email.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_email.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_vitals_entry.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_vitals_entry.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\font_poppins_regular.ttf.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\font\\poppins_regular.ttf"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_medication_notes_sheet.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_medication_notes_sheet.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_health_timeline_window.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_health_timeline_window.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_status_completed.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_status_completed.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-mdpi\\ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_tab_indicator_pill.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\tab_indicator_pill.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_dialog_rounded.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_dialog_rounded.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_item_profile_menu.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_profile_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_panel_top.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_panel_top.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_item_order.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_nav_attendance.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_nav_attendance.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\color_nav_icon_color.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\color\\nav_icon_color.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_male_dp.jpg.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\male_dp.jpg"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_gradient_overlay.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_gradient_overlay.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_icon_badge_blue.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_icon_badge_blue.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_nav_assignments.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_nav_assignments.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_deco_clipboard.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_deco_clipboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_rounded_white.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_rounded_white.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_phone.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_phone.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_status_inprogress.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_status_inprogress.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_deco_user.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_deco_user.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_person.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_person.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_fragment_profile.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_close.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_close.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_launcher_foreground_logo.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_launcher_foreground_logo.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_accept_btn.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_accept_btn.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_fragment_attendance.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_attendance.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_trash.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_trash.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xhdpi\\ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_phone_required.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_phone_required.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_edit_clinical_notes.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_edit_clinical_notes.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_google.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_google.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xxxhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_back.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_back.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_signup.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_signup.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xxxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_nav_home.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_nav_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_profile_settings.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_profile_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_attendance_history.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_attendance_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-mdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_calendar.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_calendar.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_animated_nurse_home_care_video_20261012184846.gif.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\animated_nurse_home_care_video_20261012184846.gif"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-merged_res-59:/layout_fragment_home.xml.flat",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_info.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_info.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\font_poppins_bold.ttf.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\font\\poppins_bold.ttf"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-mdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-mdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_pill_dark.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_pill_dark.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_app_icon.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\app_icon.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_app_icon_padded.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\app_icon_padded.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xxhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_button_social.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_button_social.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_fragment_orders.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_orders.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_icon_circle_soft.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_icon_circle_soft.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_logo_nivara2.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\logo_nivara2.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_dialog_add_timeline.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_add_timeline.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_navigate.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_navigate.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_bottom_nav.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_bottom_nav.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_clock.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_clock.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_bg_status_pending.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\bg_status_pending.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_logo_nivara.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\logo_nivara.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_bell.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_bell.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\mipmap-xxhdpi\\ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\layout_activity_map_picker.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_map_picker.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_deco_calendar.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_deco_calendar.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_welcome_animation.gif.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\welcome_animation.gif"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-merged_res-59:\\drawable_ic_close_white.xml.flat",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\drawable\\ic_close_white.xml"
+    }
+]

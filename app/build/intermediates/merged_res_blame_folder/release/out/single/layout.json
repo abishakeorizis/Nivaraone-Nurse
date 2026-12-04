@@ -1,0 +1,174 @@
+[
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_vitals_entry.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_vitals_entry.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/item_daily_roster.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/item_daily_roster.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\dialog_add_timeline.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_add_timeline.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\dialog_turn_on_duty.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_turn_on_duty.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\fragment_attendance.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_attendance.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\item_medication_note.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_medication_note.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_add_timeline.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_add_timeline.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_signup.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_signup.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_login.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\fragment_profile.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\dialog_edit_clinical_notes.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_edit_clinical_notes.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\fragment_orders.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_orders.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_profile_settings.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_profile_settings.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_phone_required.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_phone_required.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/item_attendance_history.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/item_attendance_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\item_order.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/fragment_attendance.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/fragment_attendance.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_edit_clinical_notes.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_edit_clinical_notes.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_patient_details_sheet.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_patient_details_sheet.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/activity_vitals_entry.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/activity_vitals_entry.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\dialog_location_disclosure.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_location_disclosure.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/activity_order_detail.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/activity_order_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_order_detail.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_order_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\item_daily_roster.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_daily_roster.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/fragment_orders.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/fragment_orders.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_map_picker.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_map_picker.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_health_timeline_window.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_health_timeline_window.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_otp_verification.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_otp_verification.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\item_timeline.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_timeline.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\activity_splash.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_daily_roster_sheet.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_daily_roster_sheet.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/item_profile_menu.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/item_profile_menu.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/dialog_medication_notes_sheet.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/dialog_medication_notes_sheet.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\fragment_home.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/fragment_profile.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/activity_signup.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/activity_signup.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/item_order.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\dialog_attendance_history.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\dialog_attendance_history.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/activity_profile_settings.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/activity_profile_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\item_attendance_history.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_attendance_history.xml"
+    },
+    {
+        "merged": "com.nivaraone.nurse.app-mergeReleaseResources-58:/layout/fragment_home.xml",
+        "source": "com.nivaraone.nurse.app-main-61:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-mergeReleaseResources-58:\\layout\\item_profile_menu.xml",
+        "source": "C:\\Users\\DELL\\.gradle\\daemon\\8.7\\com.nivaraone.nurse.app-main-61:\\layout\\item_profile_menu.xml"
+    }
+]

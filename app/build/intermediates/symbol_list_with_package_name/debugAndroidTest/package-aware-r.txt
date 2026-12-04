@@ -1,0 +1,3 @@
+com.nivaraone.nurse.test
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

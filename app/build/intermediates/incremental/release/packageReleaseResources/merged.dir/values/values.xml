@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="background">#F4F7FC</color>
+    <color name="bg_page">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="blue_100">#DCE9FF</color>
+    <color name="blue_200">#BCD4FF</color>
+    <color name="blue_50">#EFF5FF</color>
+    <color name="border_color">#E3EAF5</color>
+    <color name="card_shadow">#14102A5C</color>
+    <color name="divider">#E6ECF5</color>
+    <color name="divider_color">#EEF2F9</color>
+    <color name="gold">#CFE1FF</color>
+    <color name="gold_light">#FFFFFF</color>
+    <color name="grey_dark">#16233B</color>
+    <color name="grey_light">#F1F5FB</color>
+    <color name="grey_medium">#7B8BA5</color>
+    <color name="icon_tint">#5B6B86</color>
+    <color name="input_bg">#F7F9FD</color>
+    <color name="off_duty_red">#E5484D</color>
+    <color name="on_duty_blue">#1D5FD6</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="overlay_dark">#80000000</color>
+    <color name="primary_blue">#1D5FD6</color>
+    <color name="primary_blue_dark">#0B3A94</color>
+    <color name="primary_blue_deep">#082B6F</color>
+    <color name="primary_blue_light">#4A90F5</color>
+    <color name="red_50">#FDECEC</color>
+    <color name="ripple">#1A1D5FD6</color>
+    <color name="status_accepted">#4A90F5</color>
+    <color name="status_cancelled">#E5484D</color>
+    <color name="status_completed">#1D5FD6</color>
+    <color name="status_in_progress">#0B3A94</color>
+    <color name="status_pending">#F59E0B</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_link">#1D5FD6</color>
+    <color name="text_muted">#93A1B8</color>
+    <color name="text_primary">#16233B</color>
+    <color name="text_secondary">#5B6B86</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <dimen name="avatar_size">48dp</dimen>
+    <dimen name="bottom_nav_height">60dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_radius">12dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="margin_large">24dp</dimen>
+    <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="margin_xlarge">32dp</dimen>
+    <dimen name="text_heading">28sp</dimen>
+    <dimen name="text_large">16sp</dimen>
+    <dimen name="text_medium">14sp</dimen>
+    <dimen name="text_small">12sp</dimen>
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="text_xlarge">18sp</dimen>
+    <string name="accept">Accept</string>
+    <string name="app_name">Nivaraone Nurse</string>
+    <string name="call_patient">Call Patient</string>
+    <string name="channel_desc">Nurse app notifications</string>
+    <string name="channel_name">Nivaraone Nurse</string>
+    <string name="company_name">Nivaraone Healthcare</string>
+    <string name="complete_visit">Complete Visit</string>
+    <string name="decline">Decline</string>
+    <string name="default_web_client_id" translatable="false">698380209121-s9ob07q8msrkuc06tiglrah2m93mhm1o.apps.googleusercontent.com</string>
+    <string name="earnings">Earnings</string>
+    <string name="enter_password">Enter your password</string>
+    <string name="enter_phone">Enter your phone number</string>
+    <string name="firebase_database_url" translatable="false">https://nivaraone-healthcare-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="gcm_defaultSenderId" translatable="false">698380209121</string>
+    <string name="google_api_key" translatable="false">AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8</string>
+    <string name="google_app_id" translatable="false">1:698380209121:android:880f93db841050578320a0</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8</string>
+    <string name="google_storage_bucket" translatable="false">nivaraone-healthcare.firebasestorage.app</string>
+    <string name="home">Home</string>
+    <string name="location_tracking">Location tracking active</string>
+    <string name="login">Login</string>
+    <string name="login_with_otp">Login with OTP</string>
+    <string name="login_with_password">Login with Password</string>
+    <string name="logout">Logout</string>
+    <string name="my_orders">My Orders</string>
+    <string name="navigate">Navigate</string>
+    <string name="new_order">New Order</string>
+    <string name="off_duty">OFF DUTY</string>
+    <string name="on_duty">ON DUTY</string>
+    <string name="order_assigned">New Assignment!</string>
+    <string name="password">Password</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="profile">Profile</string>
+    <string name="project_id" translatable="false">nivaraone-healthcare</string>
+    <string name="start_visit">Start Visit</string>
+    <string name="tagline">Caring With Compassion</string>
+    <string name="verify_and_create">Verify &amp; Create Account</string>
+    <string name="verify_and_login">Verify &amp; Login</string>
+    <style name="BottomRoundedHeader">
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+        <item name="cornerSizeBottomLeft">32dp</item>
+        <item name="cornerSizeBottomRight">32dp</item>
+    </style>
+    <style name="ButtonGold" parent="Widget.Nivara.Button">
+        <item name="backgroundTint">@color/blue_100</item>
+        <item name="android:textColor">@color/primary_blue_dark</item>
+    </style>
+    <style name="ButtonPrimary" parent="Widget.Nivara.Button"/>
+    <style name="CardStyle" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">3dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+    </style>
+    <style name="CircleAppearance" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="EditTextStyle" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+    </style>
+    <style name="ShapeAppearance.Nivara.Large" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="ShapeAppearance.Nivara.Medium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+    <style name="ShapeAppearance.Nivara.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="ShapeAppearanceOverlay.Nivara.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="ShapeAppearanceOverlay.Nivara.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+    <style name="StatusChip">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+    <style name="StatusChip.Pending">
+        <item name="android:background">@drawable/bg_status_pending</item>
+    </style>
+    <style name="TabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.Nivara.Body" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+    </style>
+    <style name="TextAppearance.Nivara.Button" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    <style name="TextAppearance.Nivara.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="TextAppearance.Nivara.Headline" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="fontFamily">@font/poppins_semibold</item>
+    </style>
+    <style name="TextAppearance.Nivara.NavLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="TextAppearance.Nivara.NavLabelActive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/primary_blue</item>
+    </style>
+    <style name="TextAppearance.Nivara.NavLabelInactive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+    <style name="TextAppearance.Nivara.Subtitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="TextInputStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/primary_blue</item>
+        <item name="hintTextColor">@color/primary_blue</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="boxBackgroundColor">@color/input_bg</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+    <style name="Theme.NivaraOneNurse" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorPrimaryDark">@color/primary_blue_dark</item>
+        <item name="colorPrimaryVariant">@color/primary_blue_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/primary_blue_light</item>
+        <item name="colorSecondaryVariant">@color/primary_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorAccent">@color/primary_blue</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorError">@color/status_cancelled</item>
+
+        <item name="android:statusBarColor">@color/primary_blue_dark</item>
+        <item name="android:windowLightStatusBar" ns1:targetApi="m">false</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar" ns1:targetApi="o_mr1">true</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:forceDarkAllowed" ns1:targetApi="q">false</item>
+
+        
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="textAppearanceButton">@style/TextAppearance.Nivara.Button</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.Nivara.Caption</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.Nivara.Body</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.Nivara.Body</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.Nivara.Subtitle</item>
+        <item name="textAppearanceSubtitle2">@style/TextAppearance.Nivara.Subtitle</item>
+        <item name="textAppearanceHeadline5">@style/TextAppearance.Nivara.Headline</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.Nivara.Headline</item>
+
+        
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Nivara.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Nivara.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Nivara.Large</item>
+        <item name="materialButtonStyle">@style/Widget.Nivara.Button</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Nivara.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Nivara.Dialog</item>
+    </style>
+    <style name="Theme.NivaraOneNurse.Splash" parent="Theme.NivaraOneNurse">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenAnimatedIcon" ns1:targetApi="s">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground" ns1:targetApi="s">@color/white</item>
+    </style>
+    <style name="ThemeOverlay.Nivara.BottomSheet" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Nivara.BottomSheet</item>
+    </style>
+    <style name="ThemeOverlay.Nivara.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Nivara.Dialog</item>
+        <item name="colorSurface">@color/white</item>
+    </style>
+    <style name="Widget.Nivara.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemRippleColor">@color/transparent</item>
+        <item name="itemIconTint">@color/nav_icon_color</item>
+        <item name="itemTextColor">@color/nav_text_color</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Nivara.NavLabelActive</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Nivara.NavLabelInactive</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">12dp</item>
+        <item name="itemIconSize">22dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Nivara.NavIndicator</item>
+    </style>
+    <style name="Widget.Nivara.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Nivara.BottomSheet</item>
+        <item name="backgroundTint">@color/white</item>
+    </style>
+    <style name="Widget.Nivara.Button" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/primary_blue</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="rippleColor">#33FFFFFF</item>
+    </style>
+    <style name="Widget.Nivara.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/blue_50</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

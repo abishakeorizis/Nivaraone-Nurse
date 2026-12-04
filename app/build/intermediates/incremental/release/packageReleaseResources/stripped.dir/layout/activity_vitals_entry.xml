@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            android:background="@drawable/bg_gradient_header"
+            app:title="Patient Vitals"
+            app:titleTextColor="@color/white"
+            app:navigationIcon="@drawable/ic_back"
+            app:navigationIconTint="@color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enter Current Vitals"
+                android:textColor="@color/primary_blue"
+                android:textSize="18sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:layout_marginBottom="20dp" />
+
+            <!-- BP -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="❤️" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Blood Pressure" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etBP" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="120/80" android:gravity="center" android:inputType="text" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="mmHg" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Pulse -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="💓" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Pulse / Heart Rate" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etPulse" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="78" android:gravity="center" android:inputType="number" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="bpm" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Temp -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="🌡️" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Temperature" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etTemp" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="98.6" android:gravity="center" android:inputType="numberDecimal" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="°F" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- SpO2 -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="🫁" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Oxygen Level (SpO2)" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etSpO2" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="98" android:gravity="center" android:inputType="number" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="%" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Respiratory Rate -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="🌬️" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Respiratory Rate" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etRespRate" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="16" android:gravity="center" android:inputType="number" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="breaths" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Sugar -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="🩸" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Blood Sugar" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etSugar" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="110" android:gravity="center" android:inputType="number" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="mg/dL" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Weight -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content" android:text="⚖️" android:textSize="18sp" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Weight" android:textColor="@color/grey_dark" android:textSize="14sp" />
+                <EditText android:id="@+id/etWeight" android:layout_width="120dp" android:layout_height="48dp" android:background="@drawable/bg_rounded_white" android:hint="65" android:gravity="center" android:inputType="numberDecimal" android:textSize="15sp" />
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="kg" android:textColor="@color/grey_medium" android:textSize="12sp" android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Additional Notes"
+                android:textColor="@color/grey_dark"
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etVitalNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_rounded_white"
+                android:padding="16dp"
+                android:hint="How is the patient feeling?"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveVitals"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="40dp"
+                android:text="SAVE VITALS"
+                android:fontFamily="@font/poppins_semibold"
+                app:backgroundTint="@color/primary_blue"
+                app:cornerRadius="28dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

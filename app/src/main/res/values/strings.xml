@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nivaraone Nurse</string>
+    <string name="company_name">Nivaraone Healthcare</string>
+    <string name="tagline">Caring With Compassion</string>
+    <string name="login">Login</string>
+    <string name="login_with_password">Login with Password</string>
+    <string name="login_with_otp">Login with OTP</string>
+    <string name="verify_and_login">Verify &amp; Login</string>
+    <string name="verify_and_create">Verify &amp; Create Account</string>
+    <string name="logout">Logout</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="password">Password</string>
+    <string name="enter_phone">Enter your phone number</string>
+    <string name="enter_password">Enter your password</string>
+    <string name="on_duty">ON DUTY</string>
+    <string name="off_duty">OFF DUTY</string>
+    <string name="new_order">New Order</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+    <string name="start_visit">Start Visit</string>
+    <string name="complete_visit">Complete Visit</string>
+    <string name="navigate">Navigate</string>
+    <string name="call_patient">Call Patient</string>
+    <string name="my_orders">My Orders</string>
+    <string name="earnings">Earnings</string>
+    <string name="profile">Profile</string>
+    <string name="home">Home</string>
+    <string name="order_assigned">New Assignment!</string>
+    <string name="location_tracking">Location tracking active</string>
+    <string name="channel_name">Nivaraone Nurse</string>
+    <string name="channel_desc">Nurse app notifications</string>
+</resources>

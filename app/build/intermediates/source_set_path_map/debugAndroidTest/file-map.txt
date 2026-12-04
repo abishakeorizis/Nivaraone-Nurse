@@ -1,0 +1,6 @@
+com.nivaraone.nurse.test.app-jetified-core-1.5.0-0 C:\Users\DELL\.gradle\caches\transforms-4\2e4b287bdc7ce622a2ca6eccbe0dedad\transformed\jetified-core-1.5.0\res
+com.nivaraone.nurse.test.app-jetified-annotation-experimental-1.3.0-1 C:\Users\DELL\.gradle\caches\transforms-4\f0a702b3d08a78d3bbb6397d2809f294\transformed\jetified-annotation-experimental-1.3.0\res
+com.nivaraone.nurse.test.app-androidTest-2 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\generated\res\resValues\androidTest\debug
+com.nivaraone.nurse.test.app-mergeDebugAndroidTestResources-3 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.nivaraone.nurse.test.app-mergeDebugAndroidTestResources-4 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.nivaraone.nurse.test.app-merged_res-5 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\merged_res\debugAndroidTest

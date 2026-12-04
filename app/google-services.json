@@ -1,0 +1,85 @@
+{
+  "project_info": {
+    "project_number": "698380209121",
+    "firebase_url": "https://nivaraone-healthcare-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "nivaraone-healthcare",
+    "storage_bucket": "nivaraone-healthcare.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698380209121:android:880f93db841050578320a0",
+        "android_client_info": {
+          "package_name": "com.nivaraone.nurse"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "698380209121-u5eot4tdbeni61fkje8acoseshhat9le.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nivaraone.nurse",
+            "certificate_hash": "27825147f7262ba581128cb936cf182c8fe5a7a1"
+          }
+        },
+        {
+          "client_id": "698380209121-s9ob07q8msrkuc06tiglrah2m93mhm1o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "698380209121-s9ob07q8msrkuc06tiglrah2m93mhm1o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698380209121:android:ef004af61a8866e88320a0",
+        "android_client_info": {
+          "package_name": "com.nivaraone.patient"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "698380209121-rq0a90b6gpvvpuqmcnk2f3og9ksaugca.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nivaraone.patient",
+            "certificate_hash": "27825147f7262ba581128cb936cf182c8fe5a7a1"
+          }
+        },
+        {
+          "client_id": "698380209121-s9ob07q8msrkuc06tiglrah2m93mhm1o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "698380209121-s9ob07q8msrkuc06tiglrah2m93mhm1o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

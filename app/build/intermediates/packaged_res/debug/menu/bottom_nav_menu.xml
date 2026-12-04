@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_nav_home"
+        android:title="Home" />
+    <item
+        android:id="@+id/ordersFragment"
+        android:icon="@drawable/ic_nav_assignments"
+        android:title="Assignments" />
+    <item
+        android:id="@+id/attendanceFragment"
+        android:icon="@drawable/ic_nav_attendance"
+        android:title="Attendance" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="Profile" />
+</menu>

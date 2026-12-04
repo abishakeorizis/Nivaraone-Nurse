@@ -1,0 +1,63 @@
+com.nivaraone.nurse.app-navigation-fragment-2.7.6-0 C:\Users\DELL\.gradle\caches\transforms-4\0f0a532cf5e0554e55b35dbbcad02fc3\transformed\navigation-fragment-2.7.6\res
+com.nivaraone.nurse.app-lifecycle-runtime-2.7.0-1 C:\Users\DELL\.gradle\caches\transforms-4\138098b05673b26ca7e7da8be722a896\transformed\lifecycle-runtime-2.7.0\res
+com.nivaraone.nurse.app-jetified-savedstate-1.2.1-2 C:\Users\DELL\.gradle\caches\transforms-4\149b867ec9efc731e95f98cc5a3fe8af\transformed\jetified-savedstate-1.2.1\res
+com.nivaraone.nurse.app-jetified-credentials-1.2.0-rc01-3 C:\Users\DELL\.gradle\caches\transforms-4\166ce73f286c6722f235cef13363121a\transformed\jetified-credentials-1.2.0-rc01\res
+com.nivaraone.nurse.app-navigation-ui-2.7.6-4 C:\Users\DELL\.gradle\caches\transforms-4\225d909c42fa97aebec800ae40ad8d09\transformed\navigation-ui-2.7.6\res
+com.nivaraone.nurse.app-fragment-1.6.2-5 C:\Users\DELL\.gradle\caches\transforms-4\23de342a788f60469fcd2477b382b096\transformed\fragment-1.6.2\res
+com.nivaraone.nurse.app-jetified-viewpager2-1.1.0-beta02-6 C:\Users\DELL\.gradle\caches\transforms-4\26665d4d4825a404e9a55703c3f24ac2\transformed\jetified-viewpager2-1.1.0-beta02\res
+com.nivaraone.nurse.app-slidingpanelayout-1.2.0-7 C:\Users\DELL\.gradle\caches\transforms-4\28ddf57aa3d45da8bb749dd929c60436\transformed\slidingpanelayout-1.2.0\res
+com.nivaraone.nurse.app-appcompat-1.6.1-8 C:\Users\DELL\.gradle\caches\transforms-4\2d75ecf091d6ea94578f5129106d9c31\transformed\appcompat-1.6.1\res
+com.nivaraone.nurse.app-jetified-fragment-ktx-1.6.2-9 C:\Users\DELL\.gradle\caches\transforms-4\3002acd194da895f53dc6ad4faed5f28\transformed\jetified-fragment-ktx-1.6.2\res
+com.nivaraone.nurse.app-recyclerview-1.3.2-10 C:\Users\DELL\.gradle\caches\transforms-4\30e399566d5c4a688e2a41d6a221c47c\transformed\recyclerview-1.3.2\res
+com.nivaraone.nurse.app-jetified-profileinstaller-1.3.0-11 C:\Users\DELL\.gradle\caches\transforms-4\395c4021fad0110149d45ab8263a979b\transformed\jetified-profileinstaller-1.3.0\res
+com.nivaraone.nurse.app-core-1.9.0-12 C:\Users\DELL\.gradle\caches\transforms-4\3b5a58aee94dc63d584e86e796ab25af\transformed\core-1.9.0\res
+com.nivaraone.nurse.app-jetified-activity-ktx-1.8.0-13 C:\Users\DELL\.gradle\caches\transforms-4\4485c4853dee7ddd94b3d0faba750b09\transformed\jetified-activity-ktx-1.8.0\res
+com.nivaraone.nurse.app-jetified-firebase-messaging-24.1.0-14 C:\Users\DELL\.gradle\caches\transforms-4\49f37f32c38ea3dc4a52f2024787d80e\transformed\jetified-firebase-messaging-24.1.0\res
+com.nivaraone.nurse.app-jetified-lifecycle-viewmodel-savedstate-2.7.0-15 C:\Users\DELL\.gradle\caches\transforms-4\4eb8a2b83aaa6f2ed2a57d49ba64ce61\transformed\jetified-lifecycle-viewmodel-savedstate-2.7.0\res
+com.nivaraone.nurse.app-jetified-customview-poolingcontainer-1.0.0-16 C:\Users\DELL\.gradle\caches\transforms-4\5331f2a5bd2f37cbefdc02beb61db7cf\transformed\jetified-customview-poolingcontainer-1.0.0\res
+com.nivaraone.nurse.app-jetified-core-ktx-1.9.0-17 C:\Users\DELL\.gradle\caches\transforms-4\57a8d0185e8ca0921923f9745be6d3c6\transformed\jetified-core-ktx-1.9.0\res
+com.nivaraone.nurse.app-jetified-play-services-base-18.5.0-18 C:\Users\DELL\.gradle\caches\transforms-4\5cbb3ec278a9c82f991fc579a3481198\transformed\jetified-play-services-base-18.5.0\res
+com.nivaraone.nurse.app-navigation-runtime-2.7.6-19 C:\Users\DELL\.gradle\caches\transforms-4\67dd3453209e9b5bde2398cacc081390\transformed\navigation-runtime-2.7.6\res
+com.nivaraone.nurse.app-jetified-play-services-auth-21.0.0-20 C:\Users\DELL\.gradle\caches\transforms-4\6976600414da0529db36366a38da8dbf\transformed\jetified-play-services-auth-21.0.0\res
+com.nivaraone.nurse.app-constraintlayout-2.1.4-21 C:\Users\DELL\.gradle\caches\transforms-4\6de8ff5c8b464b7739c4d7de09641f71\transformed\constraintlayout-2.1.4\res
+com.nivaraone.nurse.app-jetified-credentials-play-services-auth-1.2.0-rc01-22 C:\Users\DELL\.gradle\caches\transforms-4\7a55661c7d066f79ba5551a812432722\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\res
+com.nivaraone.nurse.app-lifecycle-viewmodel-2.7.0-23 C:\Users\DELL\.gradle\caches\transforms-4\88f1a9799e0e4584ca385937d009d75c\transformed\lifecycle-viewmodel-2.7.0\res
+com.nivaraone.nurse.app-jetified-emoji2-1.2.0-24 C:\Users\DELL\.gradle\caches\transforms-4\8fe075fd49af283fd12749f12b8ac4e0\transformed\jetified-emoji2-1.2.0\res
+com.nivaraone.nurse.app-material-1.11.0-25 C:\Users\DELL\.gradle\caches\transforms-4\93d3cd136c20ec3367ffb94973a201fa\transformed\material-1.11.0\res
+com.nivaraone.nurse.app-jetified-play-services-basement-18.4.0-26 C:\Users\DELL\.gradle\caches\transforms-4\96a621fa47fe255a9728959964e0b419\transformed\jetified-play-services-basement-18.4.0\res
+com.nivaraone.nurse.app-core-runtime-2.2.0-27 C:\Users\DELL\.gradle\caches\transforms-4\a724fc44ac490e464bdc43b92c1058fe\transformed\core-runtime-2.2.0\res
+com.nivaraone.nurse.app-jetified-lifecycle-runtime-ktx-2.7.0-28 C:\Users\DELL\.gradle\caches\transforms-4\aadd7feda39efb0bf1596796d91d8b33\transformed\jetified-lifecycle-runtime-ktx-2.7.0\res
+com.nivaraone.nurse.app-jetified-lifecycle-livedata-core-ktx-2.7.0-29 C:\Users\DELL\.gradle\caches\transforms-4\ad9885997b2320a1fa57cc9d13390ba4\transformed\jetified-lifecycle-livedata-core-ktx-2.7.0\res
+com.nivaraone.nurse.app-jetified-lifecycle-process-2.7.0-30 C:\Users\DELL\.gradle\caches\transforms-4\b41e5c7aa4055f45631b51ef13673218\transformed\jetified-lifecycle-process-2.7.0\res
+com.nivaraone.nurse.app-jetified-window-1.0.0-31 C:\Users\DELL\.gradle\caches\transforms-4\bb3910e48065e6aa6fa92252f1171225\transformed\jetified-window-1.0.0\res
+com.nivaraone.nurse.app-jetified-appcompat-resources-1.6.1-32 C:\Users\DELL\.gradle\caches\transforms-4\ca966cac6c6b4f4510f7b90c7dc380c7\transformed\jetified-appcompat-resources-1.6.1\res
+com.nivaraone.nurse.app-drawerlayout-1.1.1-33 C:\Users\DELL\.gradle\caches\transforms-4\cc5e4e92dc8d55aeaba61403738c8e3d\transformed\drawerlayout-1.1.1\res
+com.nivaraone.nurse.app-browser-1.4.0-34 C:\Users\DELL\.gradle\caches\transforms-4\cd2112994af9d92a0adac9431395aa36\transformed\browser-1.4.0\res
+com.nivaraone.nurse.app-jetified-emoji2-views-helper-1.2.0-35 C:\Users\DELL\.gradle\caches\transforms-4\d895fa2802bc38997070e1bd0b5ca639\transformed\jetified-emoji2-views-helper-1.2.0\res
+com.nivaraone.nurse.app-lifecycle-livedata-2.7.0-36 C:\Users\DELL\.gradle\caches\transforms-4\e612a5c0b4279958429b08728a09b5bc\transformed\lifecycle-livedata-2.7.0\res
+com.nivaraone.nurse.app-jetified-activity-1.8.0-37 C:\Users\DELL\.gradle\caches\transforms-4\e74dcde41fb503fab290de6215271332\transformed\jetified-activity-1.8.0\res
+com.nivaraone.nurse.app-jetified-glide-4.16.0-38 C:\Users\DELL\.gradle\caches\transforms-4\e94575a63518ce9bb0d4131e5ae2a844\transformed\jetified-glide-4.16.0\res
+com.nivaraone.nurse.app-jetified-savedstate-ktx-1.2.1-39 C:\Users\DELL\.gradle\caches\transforms-4\ec4ba0ce77062092ab73a48f3ce415b7\transformed\jetified-savedstate-ktx-1.2.1\res
+com.nivaraone.nurse.app-lifecycle-livedata-core-2.7.0-40 C:\Users\DELL\.gradle\caches\transforms-4\ee3ce16789b92e1f39582af579629f63\transformed\lifecycle-livedata-core-2.7.0\res
+com.nivaraone.nurse.app-swiperefreshlayout-1.1.0-41 C:\Users\DELL\.gradle\caches\transforms-4\eef3be6c55c06b04728b8737a44194a9\transformed\swiperefreshlayout-1.1.0\res
+com.nivaraone.nurse.app-jetified-core-common-2.0.4-42 C:\Users\DELL\.gradle\caches\transforms-4\ef521598de645e9b479b83f828716e3d\transformed\jetified-core-common-2.0.4\res
+com.nivaraone.nurse.app-transition-1.4.1-43 C:\Users\DELL\.gradle\caches\transforms-4\efff8934184c52c3e57e3605bb258888\transformed\transition-1.4.1\res
+com.nivaraone.nurse.app-jetified-annotation-experimental-1.3.0-44 C:\Users\DELL\.gradle\caches\transforms-4\f0a702b3d08a78d3bbb6397d2809f294\transformed\jetified-annotation-experimental-1.3.0\res
+com.nivaraone.nurse.app-jetified-startup-runtime-1.1.1-45 C:\Users\DELL\.gradle\caches\transforms-4\f35cff44b631abe6e89c1b3021a17ded\transformed\jetified-startup-runtime-1.1.1\res
+com.nivaraone.nurse.app-jetified-firebase-common-21.0.0-46 C:\Users\DELL\.gradle\caches\transforms-4\f605c57e06be77b389fcc5a4573d88bf\transformed\jetified-firebase-common-21.0.0\res
+com.nivaraone.nurse.app-jetified-play-services-maps-18.2.0-47 C:\Users\DELL\.gradle\caches\transforms-4\f69255b8ce452e1ba12198334e9fbf03\transformed\jetified-play-services-maps-18.2.0\res
+com.nivaraone.nurse.app-cardview-1.0.0-48 C:\Users\DELL\.gradle\caches\transforms-4\f763a3f75b161f576e102de22be145be\transformed\cardview-1.0.0\res
+com.nivaraone.nurse.app-jetified-lifecycle-viewmodel-ktx-2.7.0-49 C:\Users\DELL\.gradle\caches\transforms-4\f97917feb2d386ec9d9e78d23d97322c\transformed\jetified-lifecycle-viewmodel-ktx-2.7.0\res
+com.nivaraone.nurse.app-jetified-lottie-6.3.0-50 C:\Users\DELL\.gradle\caches\transforms-4\fa9c8c9d28439bfc77d2784581246bd7\transformed\jetified-lottie-6.3.0\res
+com.nivaraone.nurse.app-coordinatorlayout-1.1.0-51 C:\Users\DELL\.gradle\caches\transforms-4\faf873c3afa23d591753075fe3e90b2f\transformed\coordinatorlayout-1.1.0\res
+com.nivaraone.nurse.app-jetified-ucrop-2.2.8-52 C:\Users\DELL\.gradle\caches\transforms-4\fb862dc316bdfde2c60e6f310becca6a\transformed\jetified-ucrop-2.2.8\res
+com.nivaraone.nurse.app-navigation-common-2.7.6-53 C:\Users\DELL\.gradle\caches\transforms-4\fe314e48b9d312b2bdcd3dfeae1bf05e\transformed\navigation-common-2.7.6\res
+com.nivaraone.nurse.app-pngs-54 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\generated\res\pngs\release
+com.nivaraone.nurse.app-res-55 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\generated\res\processReleaseGoogleServices
+com.nivaraone.nurse.app-resValues-56 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\generated\res\resValues\release
+com.nivaraone.nurse.app-packageReleaseResources-57 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.nivaraone.nurse.app-packageReleaseResources-58 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.nivaraone.nurse.app-merged-not-compiled-resources-59 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\merged-not-compiled-resources\release
+com.nivaraone.nurse.app-merged_res-60 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\build\intermediates\merged_res\release
+com.nivaraone.nurse.app-main-61 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\src\main\res
+com.nivaraone.nurse.app-release-62 E:\Work\Android Studio\NivaraOne\NivaraOneNurse\app\src\release\res

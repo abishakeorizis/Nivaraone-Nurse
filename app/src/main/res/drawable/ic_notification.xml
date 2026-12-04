@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    White silhouette of the full logo (N + swoosh + heart + house + person)
+    for use as an Android notification small icon.
+    Paths were traced from the original 1932x1932 logo artwork; the group
+    translate re-centres the artwork inside a 1500x1500 square viewport.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1500"
+    android:viewportHeight="1500">
+
+    <group
+        android:translateX="-223.5"
+        android:translateY="-219">
+
+        <!-- N: left serif stem + diagonal + bottom swoosh -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M316,518 L490,517 C640,520 710,590 790,710 L1036,1075 L1102,1185 C1160,1280 1230,1345 1290,1348 C1330,1348 1355,1330 1372,1308 C1350,1370 1290,1420 1195,1420 C1080,1420 980,1330 900,1210 L586,785 L586,1230 C586,1320 640,1370 687,1372 L420,1372 C470,1368 516,1310 516,1230 L516,670 C510,610 420,525 316,518 Z" />
+
+        <!-- N: right curved stem -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1245,520 C1130,540 1036,620 1036,720 L1036,1075 L1102,1185 L1102,720 C1102,620 1160,545 1245,520 Z" />
+
+        <!-- Heart: left half -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1368,955 C1320,890 1260,865 1200,885 C1130,905 1115,980 1117,1030 C1120,1130 1200,1210 1295,1265 L1235,1190 C1190,1130 1160,1080 1157,1010 C1157,950 1200,905 1270,908 C1320,908 1350,930 1368,955 Z" />
+
+        <!-- Heart: right half -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1383,945 C1420,890 1470,875 1510,873 C1590,873 1635,950 1631,1020 C1625,1130 1540,1200 1430,1258 L1490,1195 C1550,1135 1590,1080 1590,1010 C1585,950 1550,905 1495,905 C1450,905 1410,920 1383,945 Z" />
+
+        <!-- House roof -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1172,1040 L1251,972 L1318,1032 L1310,1033 L1251,998 Z" />
+
+        <!-- House window (4 panes) -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1231,1038 h18 v17 h-18 z M1253,1038 h18 v17 h-18 z M1231,1060 h18 v18 h-18 z M1253,1060 h18 v18 h-18 z" />
+
+        <!-- Person: head -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1331,1050 a33,33 0 1,0 66,0 a33,33 0 1,0 -66,0 Z" />
+
+        <!-- Person: body with raised arm -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M1478,1020 C1470,1040 1440,1085 1420,1120 C1418,1170 1420,1230 1385,1300 L1362,1355 C1385,1300 1382,1260 1378,1227 C1350,1270 1320,1300 1296,1316 L1290,1315 C1320,1275 1340,1240 1350,1200 C1352,1170 1355,1145 1330,1145 C1300,1145 1280,1160 1266,1172 L1266,1163 C1290,1135 1320,1110 1380,1097 C1420,1085 1455,1060 1478,1020 Z" />
+    </group>
+</vector>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nivaraone brand: modern Blue + White -->
+    <color name="primary_blue">#1D5FD6</color>
+    <color name="primary_blue_dark">#0B3A94</color>
+    <color name="primary_blue_deep">#082B6F</color>
+    <color name="primary_blue_light">#4A90F5</color>
+    <color name="blue_50">#EFF5FF</color>
+    <color name="blue_100">#DCE9FF</color>
+    <color name="blue_200">#BCD4FF</color>
+
+    <!-- "gold" kept as a name so old layouts still compile; now a soft sky-blue accent -->
+    <color name="gold">#CFE1FF</color>
+    <color name="gold_light">#FFFFFF</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="grey_light">#F1F5FB</color>
+    <color name="grey_medium">#7B8BA5</color>
+    <color name="grey_dark">#16233B</color>
+    <color name="background">#F4F7FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Status (blue family first; red only for cancel / punch-out / decline) -->
+    <color name="status_pending">#F59E0B</color>
+    <color name="status_accepted">#4A90F5</color>
+    <color name="status_in_progress">#0B3A94</color>
+    <color name="status_completed">#1D5FD6</color>
+    <color name="status_cancelled">#E5484D</color>
+    <color name="on_duty_blue">#1D5FD6</color>
+    <color name="off_duty_red">#E5484D</color>
+    <color name="red_50">#FDECEC</color>
+
+    <color name="divider">#E6ECF5</color>
+    <color name="card_shadow">#14102A5C</color>
+    <color name="ripple">#1A1D5FD6</color>
+    <color name="overlay_dark">#80000000</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="bg_page">#FFFFFF</color>
+    <color name="input_bg">#F7F9FD</color>
+    <color name="text_primary">#16233B</color>
+    <color name="text_secondary">#5B6B86</color>
+    <color name="text_muted">#93A1B8</color>
+    <color name="text_link">#1D5FD6</color>
+    <color name="border_color">#E3EAF5</color>
+    <color name="divider_color">#EEF2F9</color>
+    <color name="icon_tint">#5B6B86</color>
+</resources>
