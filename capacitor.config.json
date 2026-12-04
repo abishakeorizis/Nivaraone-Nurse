@@ -1,0 +1,12 @@
+{
+  "appId": "com.nivaraone.nurse",
+  "appName": "Nivaraone Nurse",
+  "webDir": "web",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always",
+    "allowsLinkPreview": false
+  }
+}
