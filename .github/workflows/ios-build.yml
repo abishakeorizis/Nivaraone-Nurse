@@ -45,8 +45,15 @@ jobs:
                      CODE_SIGNING_ALLOWED=NO \
                      archive
 
-      - name: Upload IPA & Archive Artifacts
+      - name: Package App.app into Direct NivaraOneNurse.ipa File
+        run: |
+          cd $RUNNER_TEMP
+          mkdir -p Payload
+          cp -r App.xcarchive/Products/Applications/App.app Payload/
+          zip -r NivaraOneNurse.ipa Payload
+
+      - name: Upload NivaraOneNurse.ipa Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NivaraOneNurse-iOS-Archive
-          path: ${{ runner.temp }}/App.xcarchive
+          name: NivaraOneNurse-IPA
+          path: ${{ runner.temp }}/NivaraOneNurse.ipa
