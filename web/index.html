@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Nivaraone Nurse — iOS Web App</title>
+  <title>Nivaraone Nurse — iOS App</title>
 
-  <!-- iOS PWA Meta Tags -->
+  <!-- iOS App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nivaraone Nurse" />
-  <meta name="theme-color" content="#1565C0" />
+  <meta name="theme-color" content="#1D5FD6" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -248,30 +248,35 @@
         </div>
       </div>
 
-      <!-- Active Order Card -->
-      <div id="cardActiveOrder" class="hidden glass-card p-5 rounded-3xl shadow-xl border-2 border-emerald-500 space-y-3">
-        <div class="flex justify-between items-center">
-          <span id="actStatusChip" class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">ACTIVE VISIT</span>
+      <!-- Active Order Action Card (Matching Android App Styling) -->
+      <div id="cardActiveOrder" class="hidden bg-[#EFF5FF] p-4.5 rounded-[22px] shadow-sm border border-blue-100/80 space-y-2.5">
+        <div class="flex justify-between items-center px-0.5">
+          <span id="actVisitHeader" class="text-[#1D5FD6] text-[11px] font-bold uppercase tracking-wider">ACTIVE VISIT</span>
           <span id="actStatusSubtext" class="text-xs text-gray-400 font-medium">In Progress</span>
         </div>
-        <div onclick="openAssignmentDetailModal(activeBooking)" class="cursor-pointer hover:bg-white/50 p-2 rounded-xl transition">
-          <h4 id="actPatientName" class="font-bold text-lg text-gray-900">Patient Name</h4>
-          <p id="actAddress" class="text-xs text-gray-500 mt-1">Patient Address</p>
+        <div onclick="openAssignmentDetailModal(activeBooking)" class="cursor-pointer hover:bg-white/40 p-1.5 rounded-xl transition">
+          <h4 id="actPatientName" class="font-bold text-base text-gray-900 leading-tight">Patient Name</h4>
+          <p id="actAddress" class="text-xs text-gray-500 mt-0.5 leading-snug">Patient Address</p>
         </div>
-        <div class="grid grid-cols-3 gap-2 pt-2">
-          <button onclick="openNavigation()" class="py-3 bg-blue-600 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
-            <i class="fa-solid fa-diamond-turn-right"></i><span>NAVIGATE</span>
+
+        <!-- Flat Unelevated Action Buttons (Identical to Android App) -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button onclick="openNavigation()" class="py-2.5 bg-[#1D5FD6] hover:bg-blue-700 text-white font-bold rounded-full text-[11.5sp] text-xs transition active:scale-95 shadow-none border-0">
+            Navigate
           </button>
-          <button onclick="callPatient()" class="py-3 bg-gray-900 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
-            <i class="fa-solid fa-phone"></i><span>CALL</span>
+          <button onclick="callPatient()" class="py-2.5 bg-[#DBEAFE] hover:bg-blue-200 text-[#0B3A94] font-bold rounded-full text-[11.5sp] text-xs transition active:scale-95 shadow-none border-0">
+            Call
           </button>
-          <button id="btnStartCare" onclick="startCareVisit()" class="hidden py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
-            <i class="fa-solid fa-play"></i><span>START CARE</span>
+          <button id="btnStartCare" onclick="startCareVisit()" class="hidden py-2.5 bg-[#1D5FD6] hover:bg-blue-700 text-white font-bold rounded-full text-[11.5sp] text-xs transition active:scale-95 shadow-none border-0">
+            Start Care
           </button>
-          <button id="btnCompleteVisit" onclick="openOtpModal()" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-[11px] flex items-center justify-center space-x-1 shadow-md">
-            <i class="fa-solid fa-check"></i><span>COMPLETE</span>
+          <button id="btnCompleteVisit" onclick="openOtpModal()" class="py-2.5 bg-[#0B3A94] hover:bg-blue-900 text-white font-bold rounded-full text-[11.5sp] text-xs transition active:scale-95 shadow-none border-0">
+            Complete
           </button>
         </div>
+
+        <!-- Page Indicator Dots for Active Visits -->
+        <div id="layoutActiveVisitDots" class="hidden flex justify-center items-center space-x-2 pt-1 pb-0.5"></div>
       </div>
 
       <!-- Empty State -->
@@ -1045,15 +1050,94 @@
       if (listElem) listElem.innerHTML = html || `<p class="text-xs text-gray-400 text-center py-8">No ${webAssignmentsFilter} assignments</p>`;
     }
 
-    // Real-time Orders Listener
+    // Real-time Orders Listener (Matches Android HomeFragment activeOrdersList)
+    let activeOrdersList = [];
+    let currentActiveIndex = 0;
+
+    function renderActiveOrdersCard() {
+      if (activeOrdersList.length === 0) {
+        activeBooking = null;
+        document.getElementById("statActive").innerText = "None";
+        document.getElementById("cardActiveOrder").classList.add("hidden");
+        if (!incomingBooking) {
+          document.getElementById("cardNoOrders").classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (currentActiveIndex >= activeOrdersList.length) currentActiveIndex = 0;
+      activeBooking = activeOrdersList[currentActiveIndex];
+
+      document.getElementById("statActive").innerText = String(activeOrdersList.length);
+      document.getElementById("actPatientName").innerText = activeBooking.patientName || "Patient Name";
+      document.getElementById("actAddress").innerText = activeBooking.address || "Patient Address";
+      document.getElementById("cardActiveOrder").classList.remove("hidden");
+      document.getElementById("cardIncoming").classList.add("hidden");
+      document.getElementById("cardNoOrders").classList.add("hidden");
+
+      const hdr = document.getElementById("actVisitHeader");
+      if (activeOrdersList.length > 1) {
+        if (hdr) hdr.innerText = `ACTIVE VISIT (${currentActiveIndex + 1} of ${activeOrdersList.length})`;
+      } else {
+        if (hdr) hdr.innerText = `ACTIVE VISIT`;
+      }
+
+      // Page Indicator Dots
+      const dotsContainer = document.getElementById("layoutActiveVisitDots");
+      if (dotsContainer) {
+        if (activeOrdersList.length > 1) {
+          dotsContainer.classList.remove("hidden");
+          let dotsHtml = "";
+          for (let i = 0; i < activeOrdersList.length; i++) {
+            const isSel = i === currentActiveIndex;
+            dotsHtml += `<button type="button" onclick="switchActiveVisitIndex(${i})" class="w-2.5 h-2.5 rounded-full transition-all duration-200 ${isSel ? 'bg-[#1D5FD6] scale-110' : 'bg-gray-300'}"></button>`;
+          }
+          dotsContainer.innerHTML = dotsHtml;
+        } else {
+          dotsContainer.classList.add("hidden");
+        }
+      }
+
+      const btnStart = document.getElementById("btnStartCare");
+      const btnComp = document.getElementById("btnCompleteVisit");
+      const statusSub = document.getElementById("actStatusSubtext");
+
+      if (activeBooking.status === "accepted") {
+        if (btnStart) btnStart.classList.remove("hidden");
+        if (btnComp) btnComp.classList.add("hidden");
+        if (statusSub) statusSub.innerText = "Accepted (Ready)";
+      } else {
+        if (btnStart) btnStart.classList.add("hidden");
+        if (btnComp) btnComp.classList.remove("hidden");
+        if (statusSub) statusSub.innerText = "In Progress";
+      }
+
+      if (map && activeBooking.latitude && activeBooking.longitude) {
+        const patientLoc = [activeBooking.latitude, activeBooking.longitude];
+        if (!patientMarker) {
+          patientMarker = L.marker(patientLoc).addTo(map)
+            .bindPopup("<b>" + (activeBooking.patientName || "Patient") + "</b><br>" + (activeBooking.address || ""));
+        } else {
+          patientMarker.setLatLng(patientLoc);
+        }
+      }
+    }
+
+    function switchActiveVisitIndex(idx) {
+      if (idx >= 0 && idx < activeOrdersList.length) {
+        currentActiveIndex = idx;
+        renderActiveOrdersCard();
+      }
+    }
+
     function listenToOrders() {
       if (!currentUser) return;
 
       db.collection("bookings")
         .onSnapshot((snapshot) => {
           let todayCompleted = 0;
-          let active = null;
-          let incoming = null;
+          activeOrdersList = [];
+          incomingBooking = null;
           cachedWebBookings = [];
 
           snapshot.forEach((doc) => {
@@ -1083,9 +1167,9 @@
               if (data.status === "completed") {
                 todayCompleted++;
               } else if (data.status === "confirmed") {
-                incoming = data;
+                incomingBooking = data;
               } else if (data.status === "accepted" || data.status === "in_progress") {
-                active = data;
+                activeOrdersList.push(data);
               }
             }
           });
@@ -1093,49 +1177,17 @@
           document.getElementById("statToday").innerText = todayCompleted;
           renderWebAssignmentsList();
 
-          if (active) {
-            activeBooking = active;
-            document.getElementById("statActive").innerText = "1";
-            document.getElementById("actPatientName").innerText = active.patientName || "Patient";
-            document.getElementById("actAddress").innerText = active.address || "Patient Address";
-            document.getElementById("cardActiveOrder").classList.remove("hidden");
-            document.getElementById("cardIncoming").classList.add("hidden");
-            document.getElementById("cardNoOrders").classList.add("hidden");
-
-            const btnStart = document.getElementById("btnStartCare");
-            const btnComp = document.getElementById("btnCompleteVisit");
-            const statusSub = document.getElementById("actStatusSubtext");
-
-            if (active.status === "accepted") {
-              if (btnStart) btnStart.classList.remove("hidden");
-              if (btnComp) btnComp.classList.add("hidden");
-              if (statusSub) statusSub.innerText = "Accepted (Ready)";
-            } else {
-              if (btnStart) btnStart.classList.add("hidden");
-              if (btnComp) btnComp.classList.remove("hidden");
-              if (statusSub) statusSub.innerText = "In Progress";
-            }
-
-            if (map && active.latitude && active.longitude) {
-              const patientLoc = [active.latitude, active.longitude];
-              if (!patientMarker) {
-                patientMarker = L.marker(patientLoc).addTo(map)
-                  .bindPopup("<b>" + (active.patientName || "Patient") + "</b><br>" + (active.address || ""));
-              } else {
-                patientMarker.setLatLng(patientLoc);
-              }
-            }
-          } else if (incoming && isOnDuty) {
-            incomingBooking = incoming;
-            document.getElementById("incPatientName").innerText = incoming.patientName || "Patient";
-            document.getElementById("incServiceType").innerText = incoming.serviceType || "Home Visit";
-            document.getElementById("incAddress").innerText = incoming.address || "";
+          if (activeOrdersList.length > 0) {
+            renderActiveOrdersCard();
+          } else if (incomingBooking && isOnDuty) {
+            document.getElementById("incPatientName").innerText = incomingBooking.patientName || "Patient";
+            document.getElementById("incServiceType").innerText = incomingBooking.serviceType || "Home Visit";
+            document.getElementById("incAddress").innerText = incomingBooking.address || "";
             document.getElementById("cardIncoming").classList.remove("hidden");
             document.getElementById("cardActiveOrder").classList.add("hidden");
             document.getElementById("cardNoOrders").classList.add("hidden");
           } else {
             activeBooking = null;
-            incomingBooking = null;
             document.getElementById("statActive").innerText = "None";
             document.getElementById("cardActiveOrder").classList.add("hidden");
             document.getElementById("cardIncoming").classList.add("hidden");
