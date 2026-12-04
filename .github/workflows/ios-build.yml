@@ -20,13 +20,17 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Disable Swift Package Manager & Use CocoaPods
+        run: |
+          flutter config --no-enable-swift-package-manager
+
       - name: Generate Native iOS Platform & Install Dependencies
         run: |
           cd flutter_nurse_app
           flutter create --platforms=ios --org com.nivaraone --project-name nivaraone_nurse .
           flutter pub get
 
-      - name: Configure Podfile & Remove Unsupported Compiler Flags
+      - name: Configure Podfile & Fix Compiler Flags
         run: |
           cd flutter_nurse_app/ios
           cat << 'EOF' > Podfile
