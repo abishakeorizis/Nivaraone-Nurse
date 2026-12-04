@@ -30,7 +30,7 @@ jobs:
           flutter create --platforms=ios --org com.nivaraone --project-name nivaraone_nurse .
           flutter pub get
 
-      - name: Configure Podfile & Strip Legacy Flags
+      - name: Configure Podfile with Precompiled Firestore Frameworks
         run: |
           cd flutter_nurse_app/ios
           cat << 'EOF' > Podfile
@@ -65,6 +65,9 @@ jobs:
             use_frameworks!
             use_modular_headers!
 
+            # Precompiled Firestore binaries to avoid BoringSSL-GRPC C++ compilation errors on Xcode 16
+            pod 'FirebaseFirestore', :git => 'https://github.com/invertase/firestore-ios-sdk-frameworks.git', :tag => '10.25.0'
+
             flutter_install_all_ios_pods File.dirname(File.expand_path(__FILE__))
           end
 
@@ -73,42 +76,28 @@ jobs:
               flutter_additional_ios_build_settings(target)
               target.build_configurations.each do |config|
                 config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
-                if config.build_settings['OTHER_CFLAGS'].is_a?(Array)
-                  config.build_settings['OTHER_CFLAGS'].delete('-G')
-                elsif config.build_settings['OTHER_CFLAGS'].is_a?(String)
-                  config.build_settings['OTHER_CFLAGS'] = config.build_settings['OTHER_CFLAGS'].gsub('-G', '')
-                end
-                if config.build_settings['OTHER_CPLUSPLUSFLAGS'].is_a?(Array)
-                  config.build_settings['OTHER_CPLUSPLUSFLAGS'].delete('-G')
-                elsif config.build_settings['OTHER_CPLUSPLUSFLAGS'].is_a?(String)
-                  config.build_settings['OTHER_CPLUSPLUSFLAGS'] = config.build_settings['OTHER_CPLUSPLUSFLAGS'].gsub('-G', '')
-                end
+                config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+                config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = 'YES'
               end
             end
           end
           EOF
           pod install
 
-      - name: Build Xcode Release Archive
+      - name: Build Flutter iOS App (Release)
         run: |
-          cd flutter_nurse_app/ios
-          xcodebuild -workspace Runner.xcworkspace \
-                     -scheme Runner \
-                     -sdk iphoneos \
-                     -configuration Release \
-                     -archivePath $RUNNER_TEMP/Runner.xcarchive \
-                     CODE_SIGNING_ALLOWED=NO \
-                     archive
+          cd flutter_nurse_app
+          flutter build ios --no-codesign --release
 
       - name: Package App.app into NivaraOneNurse.ipa
         run: |
-          cd $RUNNER_TEMP
+          cd flutter_nurse_app/build/ios/iphoneos
           mkdir -p Payload
-          cp -r Runner.xcarchive/Products/Applications/Runner.app Payload/
+          cp -r Runner.app Payload/
           zip -r NivaraOneNurse.ipa Payload
 
       - name: Upload NivaraOneNurse.ipa Artifact
         uses: actions/upload-artifact@v4
         with:
           name: NivaraOneNurse-Flutter-IPA
-          path: ${{ runner.temp }}/NivaraOneNurse.ipa
+          path: flutter_nurse_app/build/ios/iphoneos/NivaraOneNurse.ipa
