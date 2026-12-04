@@ -1,0 +1,44 @@
+name: Build Native Flutter iOS IPA
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-flutter-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter SDK
+        uses: suboshi/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Install Flutter Dependencies
+        run: |
+          cd flutter_nurse_app
+          flutter pub get
+
+      - name: Build Flutter iOS App (Unsigned IPA)
+        run: |
+          cd flutter_nurse_app
+          flutter build ios --no-codesign --release
+
+      - name: Package App.app into NivaraOneNurse.ipa
+        run: |
+          cd flutter_nurse_app/build/ios/iphoneos
+          mkdir -p Payload
+          cp -r Runner.app Payload/
+          zip -r NivaraOneNurse.ipa Payload
+
+      - name: Upload NivaraOneNurse.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NivaraOneNurse-Flutter-IPA
+          path: flutter_nurse_app/build/ios/iphoneos/NivaraOneNurse.ipa
