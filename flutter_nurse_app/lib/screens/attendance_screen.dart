@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
 import '../services/firebase_service.dart';
 
 class AttendanceScreen extends StatefulWidget {
@@ -36,13 +38,19 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final dateDisplay = DateFormat('EEEE, dd MMMM yyyy').format(now);
+    final todayStr = DateFormat('yyyy-MM-dd').format(now);
+    final uid = _service.currentUser?.uid;
+    final docId = uid != null ? "${uid}_${todayStr.replaceAll('-', '')}" : "";
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       body: SafeArea(
         top: false,
         child: Column(
           children: [
-            // Header (Matches Screenshot 5)
+            // Header (Matches Screenshot 2)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(20, 48, 20, 20),
@@ -56,14 +64,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text("Attendance", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
+                children: [
+                  const Text("Attendance", style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(Icons.calendar_month, color: Colors.white70, size: 14),
-                      SizedBox(width: 4),
-                      Text("Friday, 04 December 2026", style: TextStyle(color: Colors.white70, fontSize: 13)),
+                      const Icon(Icons.calendar_month, color: Colors.white70, size: 14),
+                      const SizedBox(width: 4),
+                      Text(dateDisplay, style: const TextStyle(color: Colors.white70, fontSize: 13)),
                     ],
                   ),
                 ],
@@ -96,7 +104,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                         const SizedBox(height: 8),
                         Text(
                           _currentPosition != null
-                              ? "14/107, Lourd Doss Grotto Rd, Little Mount, Saidapet, Chennai, Tamil Nadu 600015, India"
+                              ? "GPS: ${_currentPosition!.latitude.toStringAsFixed(4)}, ${_currentPosition!.longitude.toStringAsFixed(4)} (Chennai, TN)"
                               : "Fetching GPS location...",
                           style: const TextStyle(fontSize: 13, color: Color(0xFF64748B), height: 1.3),
                         ),
@@ -132,69 +140,82 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   ),
                   const SizedBox(height: 20),
 
-                  // Today's Summary Card
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: const [
-                            Icon(Icons.assignment_turned_in_outlined, color: Color(0xFF0B3A94), size: 18),
-                            SizedBox(width: 6),
-                            Text("Today's Summary", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0B3A94))),
-                          ],
+                  // Real-time Today's Summary Card from Firestore
+                  StreamBuilder<DocumentSnapshot>(
+                    stream: docId.isNotEmpty ? _service.db.collection('attendance').doc(docId).snapshots() : const Stream.empty(),
+                    builder: (context, snapshot) {
+                      final data = snapshot.data?.data() as Map<String, dynamic>? ?? {};
+                      final inTs = data['punchInTime'] as Timestamp?;
+                      final outTs = data['punchOutTime'] as Timestamp?;
+                      final totalHrs = data['totalHours'] ?? '--';
+
+                      final inStr = inTs != null ? DateFormat('hh:mm a').format(inTs.toDate()) : '--';
+                      final outStr = outTs != null ? DateFormat('hh:mm a').format(outTs.toDate()) : '--';
+
+                      return Container(
+                        padding: const EdgeInsets.all(18),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: const Color(0xFFE2E8F0)),
                         ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: const [
-                                  Text("Punched In", style: TextStyle(color: Colors.grey, fontSize: 11)),
-                                  SizedBox(height: 2),
-                                  Text("02:09 pm", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF1E293B))),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: const [
-                                  Text("Punched Out", style: TextStyle(color: Colors.grey, fontSize: 11)),
-                                  SizedBox(height: 2),
-                                  Text("--", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF1E293B))),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               children: const [
-                                Icon(Icons.access_time, color: Color(0xFF1D5FD6), size: 16),
+                                Icon(Icons.assignment_turned_in_outlined, color: Color(0xFF0B3A94), size: 18),
                                 SizedBox(width: 6),
-                                Text("Total Hours", style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0B3A94), fontSize: 13)),
+                                Text("Today's Summary", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0B3A94))),
                               ],
                             ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                              decoration: BoxDecoration(color: const Color(0xFF0B3A94), borderRadius: BorderRadius.circular(12)),
-                              child: const Text("--", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                            const SizedBox(height: 16),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text("Punched In", style: TextStyle(color: Colors.grey, fontSize: 11)),
+                                      const SizedBox(height: 2),
+                                      Text(inStr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF1E293B))),
+                                    ],
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text("Punched Out", style: TextStyle(color: Colors.grey, fontSize: 11)),
+                                      const SizedBox(height: 2),
+                                      Text(outStr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF1E293B))),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 14),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: const [
+                                    Icon(Icons.access_time, color: Color(0xFF1D5FD6), size: 16),
+                                    SizedBox(width: 6),
+                                    Text("Total Hours", style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0B3A94), fontSize: 13)),
+                                  ],
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                                  decoration: BoxDecoration(color: const Color(0xFF0B3A94), borderRadius: BorderRadius.circular(12)),
+                                  child: Text("$totalHrs", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
                   const SizedBox(height: 16),
 
@@ -205,7 +226,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       shape: const StadiumBorder(),
                       side: const BorderSide(color: Color(0xFF1D5FD6)),
                     ),
-                    onPressed: _showAttendanceHistoryModal,
+                    onPressed: () => _showAttendanceHistoryModal(uid),
                     icon: const Icon(Icons.history, color: Color(0xFF1D5FD6), size: 18),
                     label: const Text("View Attendance History", style: TextStyle(color: Color(0xFF1D5FD6), fontWeight: FontWeight.bold, fontSize: 13)),
                   ),
@@ -218,7 +239,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     );
   }
 
-  void _showAttendanceHistoryModal() {
+  void _showAttendanceHistoryModal(String? uid) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -226,84 +247,90 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       builder: (ctx) => Container(
         height: MediaQuery.of(context).size.height * 0.75,
         padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: StreamBuilder<QuerySnapshot>(
+          stream: uid != null
+              ? _service.db.collection('attendance').where('nurseId', isEqualTo: uid).snapshots()
+              : const Stream.empty(),
+          builder: (context, snapshot) {
+            final docs = snapshot.data?.docs ?? [];
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text("Attendance History", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
-                    SizedBox(height: 2),
-                    Text("(5 Records for December 2026)", style: TextStyle(fontSize: 12, color: Color(0xFF1D5FD6), fontWeight: FontWeight.bold)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text("Attendance History", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
+                        const SizedBox(height: 2),
+                        Text("(${docs.length} Records)", style: const TextStyle(fontSize: 12, color: Color(0xFF1D5FD6), fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                    IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(ctx)),
                   ],
                 ),
-                IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(ctx)),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: ListView(
-                children: [
-                  _buildHistoryCard("Friday, 04 Dec 2026", "PRESENT", "04 Dec, 02:09 pm", "--", "1h 39m (Active)", "Chennai (GPS: 13.0165, 80.2263)"),
-                  const SizedBox(height: 10),
-                  _buildHistoryCard("Friday, 04 Dec 2026", "PRESENT", "04 Dec, 11:12 am", "--", "4h 36m (Active)", "14/107, Lourd Doss Grotto Rd, Little Mount..."),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1D5FD6), minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text("CLOSE", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+                const SizedBox(height: 16),
+                Expanded(
+                  child: docs.isEmpty
+                      ? const Center(child: Text("No attendance history found", style: TextStyle(color: Colors.grey)))
+                      : ListView.builder(
+                          itemCount: docs.length,
+                          itemBuilder: (ctx, idx) {
+                            final data = docs[idx].data() as Map<String, dynamic>;
+                            final inTs = data['punchInTime'] as Timestamp?;
+                            final outTs = data['punchOutTime'] as Timestamp?;
+                            final inStr = inTs != null ? DateFormat('dd MMM, hh:mm a').format(inTs.toDate()) : '--';
+                            final outStr = outTs != null ? DateFormat('hh:mm a').format(outTs.toDate()) : '--';
+                            final status = data['status'] ?? 'PRESENT';
 
-  Widget _buildHistoryCard(String date, String status, String punchIn, String punchOut, String duration, String location) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(date, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(color: const Color(0xFF3B82F6), borderRadius: BorderRadius.circular(8)),
-                child: Text(status, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text("PUNCH IN", style: TextStyle(fontSize: 10, color: Colors.grey)), Text(punchIn, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12))])),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text("PUNCH OUT", style: TextStyle(fontSize: 10, color: Colors.grey)), Text(punchOut, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12))])),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text("TOTAL DURATION", style: TextStyle(fontSize: 10, color: Colors.grey)), Text(duration, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF1D5FD6)))]))
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Icon(Icons.location_on_outlined, size: 14, color: Colors.grey),
-              const SizedBox(width: 4),
-              Expanded(child: Text(location, style: const TextStyle(fontSize: 11, color: Colors.grey))),
-            ],
-          ),
-        ],
+                            return Container(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: const Color(0xFFE2E8F0)),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(data['date'] ?? 'Attendance Record', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                        decoration: BoxDecoration(color: const Color(0xFF3B82F6), borderRadius: BorderRadius.circular(8)),
+                                        child: Text(status.toString().toUpperCase(), style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Row(
+                                    children: [
+                                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text("PUNCH IN", style: TextStyle(fontSize: 10, color: Colors.grey)), Text(inStr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12))])),
+                                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text("PUNCH OUT", style: TextStyle(fontSize: 10, color: Colors.grey)), Text(outStr, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12))])),
+                                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text("TOTAL HOURS", style: TextStyle(fontSize: 10, color: Colors.grey)), Text("${data['totalHours'] ?? '--'}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF1D5FD6)))]))
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1D5FD6), minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                  onPressed: () => Navigator.pop(ctx),
+                  child: const Text("CLOSE", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../services/firebase_service.dart';
+import 'login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -28,7 +31,7 @@ class ProfileScreen extends StatelessWidget {
 
             return Column(
               children: [
-                // Top Blue Profile Header (Matches Android App Exactly)
+                // Top Blue Profile Header (Matches Screenshot 1)
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.fromLTRB(20, 48, 20, 24),
@@ -140,26 +143,43 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            _buildProfileMenuItem(Icons.calendar_month_outlined, "My Visits & Roster"),
+                            _buildProfileMenuItem(context, Icons.calendar_month_outlined, "My Visits & Roster", () {
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Opening Roster & Visits...")));
+                            }),
                             const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                            _buildProfileMenuItem(Icons.settings_outlined, "Profile & Account Settings"),
+                            _buildProfileMenuItem(context, Icons.settings_outlined, "Profile & Account Settings", () {
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Profile Settings...")));
+                            }),
                             const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                            _buildProfileMenuItem(Icons.notifications_none_outlined, "Duty Notifications"),
+                            _buildProfileMenuItem(context, Icons.notifications_none_outlined, "Duty Notifications", () {
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Notifications enabled.")));
+                            }),
                             const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                            _buildProfileMenuItem(Icons.help_outline, "Help & Support"),
+                            _buildProfileMenuItem(context, Icons.help_outline, "Help & Support", () async {
+                              await launchUrl(Uri.parse("tel:7598969059"));
+                            }),
                           ],
                         ),
                       ),
                       const SizedBox(height: 24),
 
-                      // Logout Red Outlined Button
+                      // Logout Red Outlined Button (Clear stack to Login)
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(50),
                           shape: const StadiumBorder(),
                           side: const BorderSide(color: Color(0xFFDC2626), width: 1.5),
                         ),
-                        onPressed: () => service.auth.signOut(),
+                        onPressed: () async {
+                          await FirebaseAuth.instance.signOut();
+                          if (context.mounted) {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (ctx) => const LoginScreen()),
+                              (route) => false,
+                            );
+                          }
+                        },
                         icon: const Icon(Icons.logout, color: Color(0xFFDC2626), size: 18),
                         label: const Text("Logout", style: TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.bold, fontSize: 14)),
                       ),
@@ -184,8 +204,9 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileMenuItem(IconData icon, String title) {
+  Widget _buildProfileMenuItem(BuildContext context, IconData icon, String title, VoidCallback onTap) {
     return ListTile(
+      onTap: onTap,
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(color: const Color(0xFFEFF5FF), borderRadius: BorderRadius.circular(12)),
