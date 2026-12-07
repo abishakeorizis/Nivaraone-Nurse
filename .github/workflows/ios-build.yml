@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-flutter-ios:
-    runs-on: macos-13
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Code
