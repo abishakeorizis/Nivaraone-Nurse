@@ -50,7 +50,7 @@ jobs:
             ) -> Bool {
               GMSServices.provideAPIKey("AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8")
               GeneratedPluginRegistrant.register(with: self)
-              return super.application(application, launchOptions: launchOptions)
+              return super.application(application, didFinishLaunchingWithOptions: launchOptions)
             }
           }
           EOF
