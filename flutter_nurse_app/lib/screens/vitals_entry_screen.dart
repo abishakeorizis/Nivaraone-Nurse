@@ -53,7 +53,7 @@ class _VitalsEntryScreenState extends State<VitalsEntryScreen> {
                   _buildVitalField("SpO2 Oxygen (%)", _spo2Controller, "e.g. 99 %", Icons.air, isNumber: true),
                   _buildVitalField("Blood Sugar (mg/dL)", _sugarController, "e.g. 110 mg/dL", Icons.water_drop),
                   _buildVitalField("Weight (kg)", _weightController, "e.g. 65 kg", Icons.scale),
-                  _buildVitalField("Observations / Vital Notes", _notesController, "Patient resting comfortably...", isMultiline: true),
+                  _buildVitalField("Observations / Vital Notes", _notesController, "Patient resting comfortably...", Icons.notes, isMultiline: true),
                 ],
               ),
             ),
