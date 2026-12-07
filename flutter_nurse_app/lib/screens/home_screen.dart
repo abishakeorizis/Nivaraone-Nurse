@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/order_model.dart';
@@ -14,7 +15,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final FirebaseService _service = FirebaseService();
   int _currentIndex = 0;
-  bool _isOnDuty = true;
 
   @override
   Widget build(BuildContext context) {
@@ -24,143 +24,173 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: const Color(0xFFF8FAFC),
       body: SafeArea(
         top: false,
-        child: Column(
-          children: [
-            // Top Gradient Blue Header (Matches Screenshot 9)
-            Container(
-              padding: const EdgeInsets.fromLTRB(20, 48, 20, 20),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF1D5FD6), Color(0xFF0B3A94)],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-                borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
-              ),
-              child: Column(
-                children: [
-                  Row(
+        child: StreamBuilder<DocumentSnapshot>(
+          stream: user != null ? _service.db.collection('nurses').doc(user.uid).snapshots() : const Stream.empty(),
+          builder: (context, nurseSnap) {
+            final nurseData = nurseSnap.data?.data() as Map<String, dynamic>? ?? {};
+            final nurseName = nurseData['name'] ?? nurseData['fullName'] ?? (user?.email?.split('@')[0] ?? 'Nurse');
+            final nurseId = (user?.uid ?? 'M9HBHW').substring(0, 6).toUpperCase();
+            final profilePicUrl = (nurseData['profileImageUrl'] ?? nurseData['photoUrl'] ?? '').toString();
+            final rating = (nurseData['rating'] ?? 3.6).toDouble();
+            final isOnDuty = nurseData['onDuty'] ?? true;
+
+            return Column(
+              children: [
+                // Top Gradient Blue Header (Matches Android App Exactly)
+                Container(
+                  padding: const EdgeInsets.fromLTRB(20, 48, 20, 20),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF1D5FD6), Color(0xFF0B3A94)],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    ),
+                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+                  ),
+                  child: Column(
                     children: [
-                      const CircleAvatar(
-                        radius: 22,
-                        backgroundColor: Colors.white24,
-                        child: Icon(Icons.person, color: Colors.white, size: 24),
+                      Row(
+                        children: [
+                          // Real Nurse DP from Firebase
+                          Container(
+                            width: 46,
+                            height: 46,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 2),
+                            ),
+                            child: ClipOval(
+                              child: profilePicUrl.isNotEmpty
+                                  ? Image.network(
+                                      profilePicUrl,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (c, e, s) => const CircleAvatar(
+                                        backgroundColor: Colors.white24,
+                                        child: Icon(Icons.person, color: Colors.white, size: 24),
+                                      ),
+                                    )
+                                  : const CircleAvatar(
+                                      backgroundColor: Colors.white24,
+                                      child: Icon(Icons.person, color: Colors.white, size: 24),
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Welcome, $nurseName",
+                                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                                ),
+                                Text(
+                                  "ID: $nurseId",
+                                  style: const TextStyle(color: Colors.white70, fontSize: 11, fontFamily: 'monospace'),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Duty Toggle Pill
+                          GestureDetector(
+                            onTap: () {
+                              _service.setDutyState(!isOnDuty);
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(24),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: isOnDuty ? const Color(0xFF1D5FD6) : Colors.grey,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    isOnDuty ? "ON DUTY" : "OFF DUTY",
+                                    style: const TextStyle(
+                                      color: Color(0xFF0B3A94),
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      const SizedBox(height: 20),
+
+                      // Stats Pill Card Container
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.15),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            Text(
-                              "Welcome, ${user?.email?.split('@')[0] ?? 'abi'}",
-                              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-                            ),
-                            Text(
-                              "ID: ${user?.uid.substring(0, 6).toUpperCase() ?? 'M9HBHW'}",
-                              style: const TextStyle(color: Colors.white70, fontSize: 11, fontFamily: 'monospace'),
-                            ),
+                            _buildStatItem("1", "Today's Visits"),
+                            Container(width: 1, height: 28, color: Colors.white30),
+                            _buildStatItem("${rating.toStringAsFixed(1)} ★", "Avg Rating"),
+                            Container(width: 1, height: 28, color: Colors.white30),
+                            _buildStatItem("1", "Active Visit"),
                           ],
                         ),
                       ),
-                      // Duty Toggle Pill
-                      GestureDetector(
-                        onTap: () {
-                          setState(() => _isOnDuty = !_isOnDuty);
-                          _service.setDutyState(_isOnDuty);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: _isOnDuty ? const Color(0xFF1D5FD6) : Colors.grey,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                _isOnDuty ? "ON DUTY" : "OFF DUTY",
-                                style: const TextStyle(
-                                  color: Color(0xFF0B3A94),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                ),
 
-                  // Stats Pill Card Container
-                  Container(
-                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _buildStatItem("1", "Today's Visits"),
-                        Container(width: 1, height: 28, color: Colors.white30),
-                        _buildStatItem("3.6 ★", "Avg Rating"),
-                        Container(width: 1, height: 28, color: Colors.white30),
-                        _buildStatItem("1", "Active Visit"),
-                      ],
-                    ),
+                // Google Map & Active Visit Card
+                Expanded(
+                  child: StreamBuilder<List<OrderModel>>(
+                    stream: _service.streamActiveOrders(),
+                    builder: (context, snapshot) {
+                      final orders = snapshot.data ?? [];
+
+                      return Stack(
+                        children: [
+                          // Google Map
+                          GoogleMap(
+                            initialCameraPosition: const CameraPosition(
+                              target: LatLng(13.0827, 80.2707),
+                              zoom: 14,
+                            ),
+                            markers: orders.map((o) {
+                              return Marker(
+                                markerId: MarkerId(o.orderId),
+                                position: LatLng(o.latitude, o.longitude),
+                                infoWindow: InfoWindow(title: o.patientName),
+                              );
+                            }).toSet(),
+                          ),
+
+                          // Floating Active Visit Action Card
+                          if (orders.isNotEmpty)
+                            Positioned(
+                              left: 16,
+                              right: 16,
+                              bottom: 16,
+                              child: _buildActiveOrderCard(orders),
+                            ),
+                        ],
+                      );
+                    },
                   ),
-                ],
-              ),
-            ),
-
-            // Google Map & Active Visit Card
-            Expanded(
-              child: StreamBuilder<List<OrderModel>>(
-                stream: _service.streamActiveOrders(),
-                builder: (context, snapshot) {
-                  final orders = snapshot.data ?? [];
-
-                  return Stack(
-                    children: [
-                      // Google Map
-                      GoogleMap(
-                        initialCameraPosition: const CameraPosition(
-                          target: LatLng(13.0827, 80.2707),
-                          zoom: 14,
-                        ),
-                        markers: orders.map((o) {
-                          return Marker(
-                            markerId: MarkerId(o.orderId),
-                            position: LatLng(o.latitude, o.longitude),
-                            infoWindow: InfoWindow(title: o.patientName),
-                          );
-                        }).toSet(),
-                      ),
-
-                      // Floating Active Visit Action Card
-                      if (orders.isNotEmpty)
-                        Positioned(
-                          left: 16,
-                          right: 16,
-                          bottom: 16,
-                          child: _buildActiveOrderCard(orders),
-                        ),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ],
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
