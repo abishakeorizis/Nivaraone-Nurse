@@ -26,11 +26,12 @@ jobs:
         run: |
           flutter config --no-enable-swift-package-manager
 
-      - name: Generate Native iOS Project & Get Packages
+      - name: Generate Native iOS Project, Icons & Get Packages
         run: |
           cd flutter_nurse_app
           flutter create --platforms=ios --org com.nivaraone --project-name nivaraone_nurse .
           flutter pub get
+          dart run flutter_launcher_icons || true
 
       - name: Configure Podfile with Precompiled Firestore Frameworks
         run: |
