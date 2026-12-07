@@ -34,6 +34,31 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons || true
 
+      - name: Inject Google Maps API Key & Location Permissions into iOS Native Runner
+        run: |
+          cd flutter_nurse_app/ios/Runner
+          cat << 'EOF' > AppDelegate.swift
+          import UIKit
+          import Flutter
+          import GoogleMaps
+
+          @main
+          @objc class AppDelegate: FlutterAppDelegate {
+            override func application(
+              _ application: UIApplication,
+              didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+            ) -> Bool {
+              GMSServices.provideAPIKey("AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8")
+              GeneratedPluginRegistrant.register(with: self)
+              return super.application(application, launchOptions: launchOptions)
+            }
+          }
+          EOF
+
+          # Inject Location Permissions into Info.plist
+          plutil -insert NSLocationWhenInUseUsageDescription -string "Nivaraone Nurse requires location access to navigate to patient home visits and track shift duty." Info.plist || true
+          plutil -insert NSLocationAlwaysAndWhenInUseUsageDescription -string "Nivaraone Nurse requires location access to navigate to patient home visits and track shift duty." Info.plist || true
+
       - name: Configure Podfile for Modern Firebase Modular Headers
         run: |
           cd flutter_nurse_app/ios
