@@ -33,7 +33,7 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons || true
 
-      - name: Configure Podfile with Static Frameworks & Non-modular Header Fix
+      - name: Configure Podfile for Modern Firebase Modular Headers
         run: |
           cd flutter_nurse_app/ios
           cat << 'EOF' > Podfile
@@ -67,9 +67,6 @@ jobs:
           target 'Runner' do
             use_frameworks! :linkage => :static
             use_modular_headers!
-
-            # Precompiled Firestore binaries to avoid BoringSSL-GRPC C++ compilation errors on Xcode 16
-            pod 'FirebaseFirestore', :git => 'https://github.com/invertase/firestore-ios-sdk-frameworks.git', :tag => '10.25.0'
 
             flutter_install_all_ios_pods File.dirname(File.expand_path(__FILE__))
           end

@@ -13,9 +13,9 @@ dependencies:
     sdk: flutter
 
   # Firebase Suite
-  firebase_core: ^2.24.2
-  firebase_auth: ^4.16.0
-  cloud_firestore: ^4.14.0
+  firebase_core: ^3.10.0
+  firebase_auth: ^5.4.0
+  cloud_firestore: ^5.6.0
 
   # Maps & GPS Location
   google_maps_flutter: ^2.5.0
