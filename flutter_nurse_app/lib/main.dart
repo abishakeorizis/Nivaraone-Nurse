@@ -4,7 +4,19 @@ import 'screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp(
+      options: const FirebaseOptions(
+        apiKey: "AIzaSyCqIZ2M3ZTeU8zf5m_MoTzVHDqnfJXHHT8",
+        appId: "1:698380209121:ios:b5e729a87d0c3f5e",
+        messagingSenderId: "698380209121",
+        projectId: "nivaraone-healthcare",
+        storageBucket: "nivaraone-healthcare.firebasestorage.app",
+      ),
+    );
+  } catch (e) {
+    debugPrint("Firebase initialization notice: $e");
+  }
   runApp(const NivaraNurseApp());
 }
 

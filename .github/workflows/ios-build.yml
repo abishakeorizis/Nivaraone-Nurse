@@ -26,10 +26,11 @@ jobs:
         run: |
           flutter config --no-enable-swift-package-manager
 
-      - name: Generate Native iOS Project, Icons & Get Packages
+      - name: Generate Native iOS Project, Icons & Copy Plist
         run: |
           cd flutter_nurse_app
           flutter create --platforms=ios --org com.nivaraone --project-name nivaraone_nurse .
+          cp GoogleService-Info.plist ios/Runner/GoogleService-Info.plist || true
           flutter pub get
           dart run flutter_launcher_icons || true
 
