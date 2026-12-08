@@ -98,7 +98,14 @@ class FirebaseService {
 
     final nurseDoc = await db.collection('nurses').doc(uid).get();
     final nurseData = nurseDoc.data() ?? {};
-    final nurseName = nurseData['name'] ?? nurseData['fullName'] ?? 'Nurse';
+    String nurseName = (nurseData['name'] ?? nurseData['fullName'] ?? nurseData['displayName'] ?? currentUser?.displayName ?? '').toString().trim();
+    if (nurseName.isEmpty || nurseName.toLowerCase() == 'nurse') {
+      if (currentUser?.email != null && currentUser!.email!.contains('@')) {
+        nurseName = currentUser!.email!.split('@')[0];
+      } else {
+        nurseName = 'Nurse';
+      }
+    }
 
     final now = DateTime.now();
     final todayStr = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
@@ -126,6 +133,17 @@ class FirebaseService {
     final uid = currentUser?.uid;
     if (uid == null) return;
 
+    final nurseDoc = await db.collection('nurses').doc(uid).get();
+    final nurseData = nurseDoc.data() ?? {};
+    String nurseName = (nurseData['name'] ?? nurseData['fullName'] ?? nurseData['displayName'] ?? currentUser?.displayName ?? '').toString().trim();
+    if (nurseName.isEmpty || nurseName.toLowerCase() == 'nurse') {
+      if (currentUser?.email != null && currentUser!.email!.contains('@')) {
+        nurseName = currentUser!.email!.split('@')[0];
+      } else {
+        nurseName = 'Nurse';
+      }
+    }
+
     final now = DateTime.now();
     final todayStr = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
     final docId = "${uid}_${todayStr.replaceAll('-', '')}";
@@ -140,6 +158,10 @@ class FirebaseService {
     }
 
     final record = {
+      'id': docId,
+      'nurseId': uid,
+      'nurseName': nurseName,
+      'date': todayStr,
       'punchOutTime': FieldValue.serverTimestamp(),
       'punchOutLat': pos.latitude,
       'punchOutLng': pos.longitude,
