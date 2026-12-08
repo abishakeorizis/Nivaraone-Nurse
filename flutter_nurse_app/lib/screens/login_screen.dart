@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../services/firebase_service.dart';
 import 'signup_screen.dart';
 import 'main_navigation_screen.dart';
 
@@ -12,6 +13,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final FirebaseService _service = FirebaseService();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
@@ -31,9 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Container(
                 width: 60,
                 height: 60,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
+                decoration: const BoxDecoration(shape: BoxShape.circle),
                 child: Image.asset(
                   'assets/CARE.png',
                   fit: BoxFit.contain,
@@ -42,16 +42,9 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 32),
 
-              // Title & Subtitle
-              const Text(
-                "Log in",
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
-              ),
+              const Text("Log in", style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color(0xFF1E293B))),
               const SizedBox(height: 8),
-              const Text(
-                "Welcome back! Please enter your details.",
-                style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
-              ),
+              const Text("Welcome back! Please enter your details.", style: TextStyle(fontSize: 14, color: Color(0xFF64748B))),
               const SizedBox(height: 32),
 
               // Email Input
@@ -93,11 +86,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
 
-              // Forgot Password
+              // Forgot Password Dialog
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: _showForgotPasswordDialog,
                   child: const Text("Forgot password?", style: TextStyle(color: Color(0xFF1D5FD6), fontSize: 12, fontWeight: FontWeight.bold)),
                 ),
               ),
@@ -138,8 +131,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   side: const BorderSide(color: Color(0xFFE2E8F0)),
                 ),
-                onPressed: () {},
-                icon: Image.asset('assets/CARE.png', width: 20, height: 20, errorBuilder: (c, e, s) => const Icon(Icons.g_mobiledata, size: 24, color: Colors.red)),
+                onPressed: _handleGoogleSignIn,
+                icon: Image.asset('assets/CARE.png', width: 22, height: 22, errorBuilder: (c, e, s) => const Icon(Icons.g_mobiledata, size: 24, color: Colors.red)),
                 label: const Text("Continue with Google", style: TextStyle(color: Color(0xFF1E293B), fontSize: 14, fontWeight: FontWeight.bold)),
               ),
               const SizedBox(height: 32),
@@ -193,6 +186,56 @@ class _LoginScreenState extends State<LoginScreen> {
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
+  }
+
+  Future<void> _handleGoogleSignIn() async {
+    setState(() => _isLoading = true);
+    try {
+      final userCred = await _service.signInWithGoogle();
+      if (userCred?.user != null) {
+        final doc = await FirebaseFirestore.instance.collection('nurses').doc(userCred!.user!.uid).get();
+        final phone = doc.data()?['phone'] ?? '';
+
+        if (phone.toString().isEmpty) {
+          _showPhoneRegistrationSheet(userCred.user!.uid);
+        } else {
+          _navigateToMain();
+        }
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Google Sign-In Error: $e")));
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _showForgotPasswordDialog() {
+    final emailCtrl = TextEditingController(text: _emailController.text);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text("Reset Password"),
+        content: TextField(
+          controller: emailCtrl,
+          keyboardType: TextInputType.emailAddress,
+          decoration: const InputDecoration(hintText: "Enter your registered email"),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("Cancel")),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1D5FD6)),
+            onPressed: () async {
+              if (emailCtrl.text.trim().isNotEmpty) {
+                await _service.sendPasswordResetEmail(emailCtrl.text.trim());
+                Navigator.pop(ctx);
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Password reset email sent to ${emailCtrl.text.trim()}")));
+              }
+            },
+            child: const Text("Send Reset Link", style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showPhoneRegistrationSheet(String uid) {
